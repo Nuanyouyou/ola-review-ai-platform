@@ -1,3 +1,5 @@
+<p align="right"><strong>English</strong> | <a href="README_ZH.md">简体中文</a></p>
+
 # Ola Customer Experience AI Analysis Platform
 
 > **End-to-End NLP + Grounded RAG + Explainable Single-Turn AI Analyst Workbench**  
