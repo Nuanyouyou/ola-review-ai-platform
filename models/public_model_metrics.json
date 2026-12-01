@@ -1,0 +1,1755 @@
+{
+  "artifact_notice": "Sanitized public aggregate metrics derived from local modeling, clustering, retrieval, summary quality guard, and 3-query real API smoke validation runs. Excludes all local absolute paths, review IDs, train/test row indices, raw review texts, and credentials.",
+  "python_version": "3.10.11",
+  "dependency_versions": {
+    "pandas": "2.2.3",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.5.2",
+    "matplotlib": "3.9.2",
+    "seaborn": "0.13.2",
+    "joblib": "1.4.2"
+  },
+  "label_order": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "data_summary": {
+    "rows": 3578,
+    "sentiment_label_distribution": {
+      "negative": 1888,
+      "neutral": 160,
+      "positive": 1530
+    }
+  },
+  "preprocessing_summary": {
+    "raw_rows": 3578,
+    "processed_rows": 3578,
+    "removed_empty_review_description": 0,
+    "rating_distribution": {
+      "1": 1732,
+      "2": 156,
+      "3": 160,
+      "4": 250,
+      "5": 1280
+    },
+    "sentiment_label_distribution": {
+      "negative": 1888,
+      "neutral": 160,
+      "positive": 1530
+    },
+    "laguage_code_distribution": {
+      "en": 3578
+    },
+    "country_code_distribution": {
+      "in": 3578
+    },
+    "missing_counts": {
+      "review_id": 0,
+      "review_description": 0,
+      "rating": 0,
+      "review_date": 0,
+      "laguage_code": 0,
+      "country_code": 0
+    },
+    "duplicate_full_rows": 0,
+    "duplicate_review_id": 0,
+    "duplicate_review_text": 838,
+    "quality_checks": {
+      "rating_missing_after_numeric": 0,
+      "invalid_rating_count": 0,
+      "duplicate_full_rows": 0,
+      "duplicate_review_id": 0,
+      "duplicate_review_text": 838
+    }
+  },
+  "split_config": {
+    "test_size": 0.2,
+    "stratified": true,
+    "random_state": 42,
+    "train_rows": 2862,
+    "test_rows": 716,
+    "train_label_distribution": {
+      "negative": 1510,
+      "neutral": 128,
+      "positive": 1224
+    },
+    "test_label_distribution": {
+      "negative": 378,
+      "neutral": 32,
+      "positive": 306
+    }
+  },
+  "tfidf_params": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "max_df": 0.95,
+    "max_features": 20000,
+    "sublinear_tf": true,
+    "stop_words": "english"
+  },
+  "models": {
+    "balanced": {
+      "logistic_regression": {
+        "label_order": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "accuracy": 0.8310055865921788,
+        "macro_f1": 0.606813503222864,
+        "weighted_f1": 0.8346157901553114,
+        "per_class": {
+          "negative": {
+            "precision": 0.8776041666666666,
+            "recall": 0.8915343915343915,
+            "f1": 0.884514435695538,
+            "support": 378
+          },
+          "neutral": {
+            "precision": 0.07692307692307693,
+            "recall": 0.09375,
+            "f1": 0.08450704225352113,
+            "support": 32
+          },
+          "positive": {
+            "precision": 0.8703071672354948,
+            "recall": 0.8333333333333334,
+            "f1": 0.8514190317195326,
+            "support": 306
+          }
+        },
+        "confusion_matrix": [
+          [
+            337,
+            15,
+            26
+          ],
+          [
+            17,
+            3,
+            12
+          ],
+          [
+            30,
+            21,
+            255
+          ]
+        ]
+      },
+      "linear_svm": {
+        "label_order": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "accuracy": 0.8491620111731844,
+        "macro_f1": 0.5979829166915259,
+        "weighted_f1": 0.8399800147922534,
+        "per_class": {
+          "negative": {
+            "precision": 0.8885941644562334,
+            "recall": 0.8862433862433863,
+            "f1": 0.8874172185430463,
+            "support": 378
+          },
+          "neutral": {
+            "precision": 0.0625,
+            "recall": 0.03125,
+            "f1": 0.041666666666666664,
+            "support": 32
+          },
+          "positive": {
+            "precision": 0.8421052631578947,
+            "recall": 0.8888888888888888,
+            "f1": 0.8648648648648649,
+            "support": 306
+          }
+        },
+        "confusion_matrix": [
+          [
+            335,
+            8,
+            35
+          ],
+          [
+            15,
+            1,
+            16
+          ],
+          [
+            27,
+            7,
+            272
+          ]
+        ]
+      },
+      "random_forest": {
+        "label_order": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "accuracy": 0.8449720670391061,
+        "macro_f1": 0.6072819836946177,
+        "weighted_f1": 0.8369934013492921,
+        "per_class": {
+          "negative": {
+            "precision": 0.8936170212765957,
+            "recall": 0.8888888888888888,
+            "f1": 0.8912466843501327,
+            "support": 378
+          },
+          "neutral": {
+            "precision": 0.11764705882352941,
+            "recall": 0.0625,
+            "f1": 0.08163265306122448,
+            "support": 32
+          },
+          "positive": {
+            "precision": 0.826625386996904,
+            "recall": 0.8725490196078431,
+            "f1": 0.848966613672496,
+            "support": 306
+          }
+        },
+        "confusion_matrix": [
+          [
+            336,
+            4,
+            38
+          ],
+          [
+            12,
+            2,
+            18
+          ],
+          [
+            28,
+            11,
+            267
+          ]
+        ]
+      }
+    },
+    "unweighted_reference": {
+      "logistic_regression": {
+        "label_order": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "accuracy": 0.8701117318435754,
+        "macro_f1": 0.5929920441414694,
+        "weighted_f1": 0.8507015764047166,
+        "per_class": {
+          "negative": {
+            "precision": 0.8691358024691358,
+            "recall": 0.9312169312169312,
+            "f1": 0.8991060025542784,
+            "support": 378
+          },
+          "neutral": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 32
+          },
+          "positive": {
+            "precision": 0.8741935483870967,
+            "recall": 0.8856209150326797,
+            "f1": 0.8798701298701299,
+            "support": 306
+          }
+        },
+        "confusion_matrix": [
+          [
+            352,
+            1,
+            25
+          ],
+          [
+            18,
+            0,
+            14
+          ],
+          [
+            35,
+            0,
+            271
+          ]
+        ]
+      },
+      "linear_svm": {
+        "label_order": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "accuracy": 0.8561452513966481,
+        "macro_f1": 0.6019400205158719,
+        "weighted_f1": 0.8412683261118843,
+        "per_class": {
+          "negative": {
+            "precision": 0.8811369509043928,
+            "recall": 0.9021164021164021,
+            "f1": 0.8915032679738563,
+            "support": 378
+          },
+          "neutral": {
+            "precision": 0.16666666666666666,
+            "recall": 0.03125,
+            "f1": 0.05263157894736842,
+            "support": 32
+          },
+          "positive": {
+            "precision": 0.8390092879256966,
+            "recall": 0.8856209150326797,
+            "f1": 0.8616852146263911,
+            "support": 306
+          }
+        },
+        "confusion_matrix": [
+          [
+            341,
+            1,
+            36
+          ],
+          [
+            15,
+            1,
+            16
+          ],
+          [
+            31,
+            4,
+            271
+          ]
+        ]
+      },
+      "random_forest": {
+        "label_order": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "accuracy": 0.8533519553072626,
+        "macro_f1": 0.583045384111832,
+        "weighted_f1": 0.8370979676370119,
+        "per_class": {
+          "negative": {
+            "precision": 0.8871391076115486,
+            "recall": 0.8941798941798942,
+            "f1": 0.8906455862977603,
+            "support": 378
+          },
+          "neutral": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 32
+          },
+          "positive": {
+            "precision": 0.8272727272727273,
+            "recall": 0.8921568627450981,
+            "f1": 0.8584905660377359,
+            "support": 306
+          }
+        },
+        "confusion_matrix": [
+          [
+            338,
+            1,
+            39
+          ],
+          [
+            14,
+            0,
+            18
+          ],
+          [
+            29,
+            4,
+            273
+          ]
+        ]
+      }
+    }
+  },
+  "class_weight_comparison": {
+    "logistic_regression": {
+      "neutral_recall_delta": 0.09375,
+      "negative_precision_delta": 0.008468364197530831,
+      "positive_precision_delta": -0.003886381151601892,
+      "accuracy_delta": -0.03910614525139655,
+      "macro_f1_delta": 0.013821459081394538,
+      "weighted_f1_delta": -0.016085786249405154,
+      "balanced_neutral_recall": 0.09375,
+      "unweighted_neutral_recall": 0.0
+    },
+    "linear_svm": {
+      "neutral_recall_delta": 0.0,
+      "negative_precision_delta": 0.007457213551840591,
+      "positive_precision_delta": 0.003095975232198067,
+      "accuracy_delta": -0.006983240223463749,
+      "macro_f1_delta": -0.003957103824345998,
+      "weighted_f1_delta": -0.0012883113196309193,
+      "balanced_neutral_recall": 0.03125,
+      "unweighted_neutral_recall": 0.03125
+    },
+    "random_forest": {
+      "neutral_recall_delta": 0.0625,
+      "negative_precision_delta": 0.00647791366504713,
+      "positive_precision_delta": -0.0006473402758232494,
+      "accuracy_delta": -0.008379888268156499,
+      "macro_f1_delta": 0.02423659958278568,
+      "weighted_f1_delta": -0.00010456628771982057,
+      "balanced_neutral_recall": 0.0625,
+      "unweighted_neutral_recall": 0.0
+    }
+  },
+  "best_model": {
+    "model_key": "random_forest",
+    "model_name": "Random Forest",
+    "selection_metric": "macro_f1",
+    "macro_f1": 0.6072819836946177,
+    "accuracy": 0.8449720670391061,
+    "weighted_f1": 0.8369934013492921
+  },
+  "embedding_model_name": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_settings": {
+    "normalize_embeddings": true,
+    "batch_size": 32
+  },
+  "embedding_dependency_versions": {
+    "sentence-transformers": "3.0.1",
+    "transformers": "4.44.2",
+    "torch": "2.4.1",
+    "tqdm": "4.66.5"
+  },
+  "embedding_models": {
+    "sentence_bert_logistic_regression": {
+      "label_order": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "accuracy": 0.8198324022346368,
+      "macro_f1": 0.616290513001,
+      "weighted_f1": 0.8422168997920726,
+      "per_class": {
+        "negative": {
+          "precision": 0.9073033707865169,
+          "recall": 0.8544973544973545,
+          "f1": 0.8801089918256131,
+          "support": 378
+        },
+        "neutral": {
+          "precision": 0.0684931506849315,
+          "recall": 0.15625,
+          "f1": 0.09523809523809523,
+          "support": 32
+        },
+        "positive": {
+          "precision": 0.9024390243902439,
+          "recall": 0.8464052287581699,
+          "f1": 0.8735244519392917,
+          "support": 306
+        }
+      },
+      "confusion_matrix": [
+        [
+          323,
+          42,
+          13
+        ],
+        [
+          12,
+          5,
+          15
+        ],
+        [
+          21,
+          26,
+          259
+        ]
+      ]
+    }
+  },
+  "embedding_vs_best_tfidf": {
+    "baseline_model_name": "Random Forest",
+    "accuracy_delta": -0.025139664804469275,
+    "macro_f1_delta": 0.009008529306382296,
+    "weighted_f1_delta": 0.005223498442780472,
+    "negative_precision_delta": 0.013686349509921203,
+    "negative_recall_delta": -0.034391534391534306,
+    "negative_f1_delta": -0.011137692524519571,
+    "neutral_precision_delta": -0.04915390813859791,
+    "neutral_recall_delta": 0.09375,
+    "neutral_f1_delta": 0.01360544217687075,
+    "positive_precision_delta": 0.0758136373933399,
+    "positive_recall_delta": -0.02614379084967322,
+    "positive_f1_delta": 0.024557838266795695
+  },
+  "finetuned_models": {
+    "distilbert": {
+      "label_order": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "accuracy": 0.8547486033519553,
+      "macro_f1": 0.6484531931744546,
+      "weighted_f1": 0.860939583955954,
+      "per_class": {
+        "negative": {
+          "precision": 0.9263456090651558,
+          "recall": 0.8650793650793651,
+          "f1": 0.8946648426812586,
+          "support": 378
+        },
+        "neutral": {
+          "precision": 0.13636363636363635,
+          "recall": 0.1875,
+          "f1": 0.15789473684210525,
+          "support": 32
+        },
+        "positive": {
+          "precision": 0.8746081504702194,
+          "recall": 0.9117647058823529,
+          "f1": 0.8928,
+          "support": 306
+        }
+      },
+      "confusion_matrix": [
+        [
+          327,
+          30,
+          21
+        ],
+        [
+          7,
+          6,
+          19
+        ],
+        [
+          19,
+          8,
+          279
+        ]
+      ]
+    }
+  },
+  "distilbert_training_config": {
+    "model_name": "distilbert-base-uncased",
+    "max_length": 128,
+    "epochs": 2,
+    "train_batch_size": 8,
+    "eval_batch_size": 16,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "random_state": 42,
+    "label_order": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "use_class_weights": true
+  },
+  "distilbert_training_runtime": {
+    "seconds": 626.8337621000028,
+    "device": "cpu",
+    "cuda_available": false,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.710151704787875
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.5510731543825326
+      }
+    ]
+  },
+  "distilbert_dependency_versions": {
+    "transformers": "4.44.2",
+    "torch": "2.4.1",
+    "tqdm": "4.66.5"
+  },
+  "distilbert_comparisons": {
+    "vs_best_tfidf": {
+      "reference_model_name": "Random Forest",
+      "accuracy_delta": 0.009776536312849249,
+      "macro_f1_delta": 0.04117120947983688,
+      "weighted_f1_delta": 0.023946182606661925,
+      "negative_precision_delta": 0.03272858778856014,
+      "negative_recall_delta": -0.023809523809523725,
+      "negative_f1_delta": 0.003418158331125909,
+      "neutral_precision_delta": 0.018716577540106943,
+      "neutral_recall_delta": 0.125,
+      "neutral_f1_delta": 0.07626208378088077,
+      "positive_precision_delta": 0.047982763473315426,
+      "positive_recall_delta": 0.039215686274509776,
+      "positive_f1_delta": 0.043833386327504
+    },
+    "vs_minilm_embedding": {
+      "reference_model_name": "MiniLM embedding + LR",
+      "accuracy_delta": 0.034916201117318524,
+      "macro_f1_delta": 0.03216268017345458,
+      "weighted_f1_delta": 0.018722684163881453,
+      "negative_precision_delta": 0.019042238278638934,
+      "negative_recall_delta": 0.010582010582010581,
+      "negative_f1_delta": 0.01455585085564548,
+      "neutral_precision_delta": 0.06787048567870485,
+      "neutral_recall_delta": 0.03125,
+      "neutral_f1_delta": 0.06265664160401002,
+      "positive_precision_delta": -0.02783087392002448,
+      "positive_recall_delta": 0.065359477124183,
+      "positive_f1_delta": 0.019275548060708303
+    }
+  },
+  "binary_sentiment_experiment": {
+    "phase": "Phase 3.6",
+    "label_order": [
+      "negative",
+      "positive"
+    ],
+    "data_summary": {
+      "source_rows": 3578,
+      "binary_rows": 3418,
+      "removed_neutral_rows": 160,
+      "binary_label_distribution": {
+        "negative": 1888,
+        "positive": 1530
+      }
+    },
+    "split_config": {
+      "test_size": 0.2,
+      "stratified": true,
+      "random_state": 42,
+      "train_rows": 2734,
+      "test_rows": 684,
+      "train_label_distribution": {
+        "negative": 1510,
+        "positive": 1224
+      },
+      "test_label_distribution": {
+        "negative": 378,
+        "positive": 306
+      }
+    },
+    "tfidf_params": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2,
+      "max_df": 0.95,
+      "max_features": 20000,
+      "sublinear_tf": true,
+      "stop_words": "english"
+    },
+    "models": {
+      "tfidf_logistic_regression": {
+        "label_order": [
+          "negative",
+          "positive"
+        ],
+        "accuracy": 0.922514619883041,
+        "macro_f1": 0.9215200670235774,
+        "weighted_f1": 0.9224500385285304,
+        "per_class": {
+          "negative": {
+            "precision": 0.9242819843342036,
+            "recall": 0.9365079365079365,
+            "f1": 0.9303547963206308,
+            "support": 378
+          },
+          "positive": {
+            "precision": 0.920265780730897,
+            "recall": 0.9052287581699346,
+            "f1": 0.9126853377265239,
+            "support": 306
+          }
+        },
+        "confusion_matrix": [
+          [
+            354,
+            24
+          ],
+          [
+            29,
+            277
+          ]
+        ]
+      },
+      "tfidf_linear_svm": {
+        "label_order": [
+          "negative",
+          "positive"
+        ],
+        "accuracy": 0.9035087719298246,
+        "macro_f1": 0.902809951516926,
+        "weighted_f1": 0.9036774527191449,
+        "per_class": {
+          "negative": {
+            "precision": 0.9285714285714286,
+            "recall": 0.8941798941798942,
+            "f1": 0.9110512129380054,
+            "support": 378
+          },
+          "positive": {
+            "precision": 0.875,
+            "recall": 0.9150326797385621,
+            "f1": 0.8945686900958466,
+            "support": 306
+          }
+        },
+        "confusion_matrix": [
+          [
+            338,
+            40
+          ],
+          [
+            26,
+            280
+          ]
+        ]
+      },
+      "tfidf_random_forest": {
+        "label_order": [
+          "negative",
+          "positive"
+        ],
+        "accuracy": 0.9005847953216374,
+        "macro_f1": 0.8998138957816377,
+        "weighted_f1": 0.9007389752296375,
+        "per_class": {
+          "negative": {
+            "precision": 0.9234972677595629,
+            "recall": 0.8941798941798942,
+            "f1": 0.9086021505376344,
+            "support": 378
+          },
+          "positive": {
+            "precision": 0.8742138364779874,
+            "recall": 0.9084967320261438,
+            "f1": 0.8910256410256411,
+            "support": 306
+          }
+        },
+        "confusion_matrix": [
+          [
+            338,
+            40
+          ],
+          [
+            28,
+            278
+          ]
+        ]
+      }
+    },
+    "best_model": {
+      "model_key": "tfidf_logistic_regression",
+      "model_name": "TF-IDF + Logistic Regression",
+      "selection_metric": "macro_f1",
+      "macro_f1": 0.9215200670235774,
+      "accuracy": 0.922514619883041,
+      "weighted_f1": 0.9224500385285304
+    },
+    "comparisons": {
+      "vs_best_tfidf_three_class": {
+        "reference_model_name": "Random Forest three-class",
+        "accuracy_delta": 0.07754255284393485,
+        "macro_f1_delta": 0.31423808332895964,
+        "weighted_f1_delta": 0.08545663717923824,
+        "negative_precision_delta": 0.030664963057607908,
+        "negative_recall_delta": 0.04761904761904767,
+        "negative_f1_delta": 0.03910811197049813,
+        "positive_precision_delta": 0.09364039373399302,
+        "positive_recall_delta": 0.0326797385620915,
+        "positive_f1_delta": 0.0637187240540279
+      },
+      "vs_minilm_three_class": {
+        "reference_model_name": "MiniLM embedding + LR three-class",
+        "accuracy_delta": 0.10268221764840413,
+        "macro_f1_delta": 0.30522955402257734,
+        "weighted_f1_delta": 0.08023313873645777,
+        "negative_precision_delta": 0.016978613547686705,
+        "negative_recall_delta": 0.08201058201058198,
+        "negative_f1_delta": 0.0502458044950177,
+        "positive_precision_delta": 0.017826756340653116,
+        "positive_recall_delta": 0.05882352941176472,
+        "positive_f1_delta": 0.0391608857872322
+      },
+      "vs_distilbert_three_class": {
+        "reference_model_name": "DistilBERT three-class",
+        "accuracy_delta": 0.0677660165310856,
+        "macro_f1_delta": 0.27306687384912276,
+        "weighted_f1_delta": 0.06151045457257631,
+        "negative_precision_delta": -0.0020636247309522293,
+        "negative_recall_delta": 0.0714285714285714,
+        "negative_f1_delta": 0.03568995363937222,
+        "positive_precision_delta": 0.045657630260677595,
+        "positive_recall_delta": -0.006535947712418277,
+        "positive_f1_delta": 0.0198853377265239
+      }
+    },
+    "scope_note": "Binary control experiment only; no RAG, LLM, Agent, Streamlit, topic clustering, or vector database.",
+    "optional_models_note": "MiniLM and DistilBERT binary variants were not run in this phase. The required TF-IDF binary baselines are sufficient for checking the neutral-class bottleneck, and DistilBERT fine-tuning is comparatively costly on the current CPU-only environment."
+  },
+  "topic_clustering": {
+    "phase": "Phase 4",
+    "negative_review_count": 1888,
+    "embedding_model_name": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_settings": {
+      "normalize_embeddings": true,
+      "batch_size": 32
+    },
+    "clustering_method": "KMeans",
+    "random_state": 42,
+    "k_range": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "selected_k": 7,
+    "k_selection": {
+      "4": {
+        "silhouette_score": 0.11191695183515549,
+        "inertia": 1200.1632080078125
+      },
+      "5": {
+        "silhouette_score": 0.11795913428068161,
+        "inertia": 1177.7305908203125
+      },
+      "6": {
+        "silhouette_score": 0.10809125751256943,
+        "inertia": 1159.8968505859375
+      },
+      "7": {
+        "silhouette_score": 0.12006233632564545,
+        "inertia": 1142.549072265625
+      },
+      "8": {
+        "silhouette_score": 0.07902142405509949,
+        "inertia": 1126.9072265625
+      }
+    },
+    "topic_summary_records": [
+      {
+        "topic_id": 0,
+        "topic_name": "Topic 0: service / bad / customer",
+        "topic_size": 203,
+        "topic_share": 0.10752118644067797,
+        "top_keywords": [
+          "service",
+          "bad",
+          "customer",
+          "worst",
+          "worst service",
+          "bad service",
+          "company",
+          "money",
+          "poor",
+          "high"
+        ]
+      },
+      {
+        "topic_id": 1,
+        "topic_name": "Topic 1: ride / driver / drivers",
+        "topic_size": 486,
+        "topic_share": 0.2574152542372881,
+        "top_keywords": [
+          "ride",
+          "driver",
+          "drivers",
+          "cancel",
+          "cab",
+          "time",
+          "service",
+          "cancelled",
+          "rides",
+          "worst"
+        ]
+      },
+      {
+        "topic_id": 2,
+        "topic_name": "Topic 2: hai / ¹à / ¾à",
+        "topic_size": 90,
+        "topic_share": 0.04766949152542373,
+        "top_keywords": [
+          "hai",
+          "¹à",
+          "¾à",
+          "ghatiya",
+          "nahi",
+          "hi",
+          "ka",
+          "ola",
+          "ki",
+          "bakwas"
+        ]
+      },
+      {
+        "topic_id": 3,
+        "topic_name": "Topic 3: ola / driver / ride",
+        "topic_size": 485,
+        "topic_share": 0.256885593220339,
+        "top_keywords": [
+          "ola",
+          "driver",
+          "ride",
+          "drivers",
+          "service",
+          "app",
+          "worst",
+          "money",
+          "customer",
+          "time"
+        ]
+      },
+      {
+        "topic_id": 4,
+        "topic_name": "Topic 4: app / working / login",
+        "topic_size": 210,
+        "topic_share": 0.11122881355932203,
+        "top_keywords": [
+          "app",
+          "working",
+          "login",
+          "blocked",
+          "able",
+          "unable",
+          "account",
+          "gps",
+          "app working",
+          "phone"
+        ]
+      },
+      {
+        "topic_id": 5,
+        "topic_name": "Topic 5: app / worst app / worst",
+        "topic_size": 278,
+        "topic_share": 0.1472457627118644,
+        "top_keywords": [
+          "app",
+          "worst app",
+          "worst",
+          "ride",
+          "bad",
+          "use",
+          "waste",
+          "time",
+          "waste app",
+          "useless"
+        ]
+      },
+      {
+        "topic_id": 6,
+        "topic_name": "Topic 6: bad / worst / good",
+        "topic_size": 136,
+        "topic_share": 0.07203389830508475,
+        "top_keywords": [
+          "bad",
+          "worst",
+          "good",
+          "experience",
+          "bad experience",
+          "worst experience",
+          "waste",
+          "time",
+          "waste time",
+          "unreliable"
+        ]
+      }
+    ],
+    "scope_note": "Real clustering only; no LLM naming, RAG, Agent, Streamlit, or vector database."
+  },
+  "rag_retrieval": {
+    "phase": "Phase 5",
+    "persist_directory": "vectorstore/chroma",
+    "embedding_model_name": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_settings": {
+      "normalize_embeddings": true,
+      "batch_size": 32
+    },
+    "collections": {
+      "ola_all_reviews": {
+        "document_count": 3578,
+        "metadata_fields": [
+          "review_id",
+          "rating",
+          "sentiment_label",
+          "review_date",
+          "country_code",
+          "appVersion",
+          "thumbs_up",
+          "topic_id",
+          "topic_name"
+        ]
+      },
+      "ola_negative_reviews": {
+        "document_count": 1888,
+        "metadata_fields": [
+          "review_id",
+          "rating",
+          "sentiment_label",
+          "review_date",
+          "country_code",
+          "appVersion",
+          "thumbs_up",
+          "topic_id",
+          "topic_name"
+        ]
+      }
+    },
+    "scope_note": "Retrieval layer only; no LLM summary, Agent, Streamlit, RAG evaluation, or Prompt Engineering."
+  },
+  "rag_retrieval_evaluation": {
+    "phase": "Phase 5.5",
+    "evaluation_type": "weak_supervision_retrieval_evaluation",
+    "relevance_rule": "Precision@K, Hit@K, and MRR use strong_match as relevant. weak_match is retained for analysis but not counted as relevant.",
+    "query_count": 18,
+    "evaluated_collections": [
+      "ola_all_reviews",
+      "ola_negative_reviews"
+    ],
+    "metrics_by_collection": {
+      "ola_all_reviews": {
+        "all_queries": {
+          "query_count": 18,
+          "precision_at_3": 0.8888888888888888,
+          "precision_at_5": 0.9333333333333333,
+          "hit_at_5": 1.0,
+          "mrr": 0.9629629629629631
+        },
+        "suitable_queries": {
+          "query_count": 18,
+          "precision_at_3": 0.8888888888888888,
+          "precision_at_5": 0.9333333333333333,
+          "hit_at_5": 1.0,
+          "mrr": 0.9629629629629631
+        }
+      },
+      "ola_negative_reviews": {
+        "all_queries": {
+          "query_count": 18,
+          "precision_at_3": 0.8333333333333334,
+          "precision_at_5": 0.8333333333333334,
+          "hit_at_5": 0.8333333333333334,
+          "mrr": 0.8333333333333334
+        },
+        "suitable_queries": {
+          "query_count": 15,
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "complaint_only_queries": {
+          "query_count": 15,
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    "query_summaries": [
+      {
+        "query_id": "q01_driver_cancelled_ride",
+        "query": "driver cancelled my ride",
+        "collection_name": "ola_all_reviews",
+        "is_applicable": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q02_rude_driver_behavior",
+        "query": "rude driver behavior",
+        "collection_name": "ola_all_reviews",
+        "is_applicable": true,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.8,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q03_refund_not_received",
+        "query": "refund not received",
+        "collection_name": "ola_all_reviews",
+        "is_applicable": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q04_extra_fare_charged",
+        "query": "extra fare charged",
+        "collection_name": "ola_all_reviews",
+        "is_applicable": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q05_payment_failed_transaction",
+        "query": "payment failed transaction",
+        "collection_name": "ola_all_reviews",
+        "is_applicable": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q06_app_login_not_working",
+        "query": "app login not working",
+        "collection_name": "ola_all_reviews",
+        "is_applicable": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q07_app_not_opening",
+        "query": "app not opening error",
+        "collection_name": "ola_all_reviews",
+        "is_applicable": true,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.8,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q08_booking_cancelled_automatically",
+        "query": "booking cancelled automatically",
+        "collection_name": "ola_all_reviews",
+        "is_applicable": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q09_customer_support_problem",
+        "query": "customer support problem",
+        "collection_name": "ola_all_reviews",
+        "is_applicable": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q10_no_response_from_support",
+        "query": "no response from customer support",
+        "collection_name": "ola_all_reviews",
+        "is_applicable": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q11_good_ride_experience",
+        "query": "good ride experience",
+        "collection_name": "ola_all_reviews",
+        "is_applicable": true,
+        "precision_at_3": 0.3333333333333333,
+        "precision_at_5": 0.6,
+        "hit_at_5": 1.0,
+        "mrr": 0.3333333333333333,
+        "expected_sentiment": "positive",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q12_smooth_booking_experience",
+        "query": "smooth booking easy app",
+        "collection_name": "ola_all_reviews",
+        "is_applicable": true,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.8,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "positive",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q13_polite_driver_positive",
+        "query": "polite driver good service",
+        "collection_name": "ola_all_reviews",
+        "is_applicable": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "positive",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q14_worst_app_negative",
+        "query": "worst app experience",
+        "collection_name": "ola_all_reviews",
+        "is_applicable": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q15_driver_topic_negative",
+        "query": "driver ride complaints",
+        "collection_name": "ola_all_reviews",
+        "is_applicable": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q16_app_topic_negative",
+        "query": "app working login issue",
+        "collection_name": "ola_all_reviews",
+        "is_applicable": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q17_service_bad_customer",
+        "query": "bad customer service",
+        "collection_name": "ola_all_reviews",
+        "is_applicable": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q18_cancellation_booking_failure",
+        "query": "cancellation booking failure",
+        "collection_name": "ola_all_reviews",
+        "is_applicable": true,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.8,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q01_driver_cancelled_ride",
+        "query": "driver cancelled my ride",
+        "collection_name": "ola_negative_reviews",
+        "is_applicable": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q02_rude_driver_behavior",
+        "query": "rude driver behavior",
+        "collection_name": "ola_negative_reviews",
+        "is_applicable": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q03_refund_not_received",
+        "query": "refund not received",
+        "collection_name": "ola_negative_reviews",
+        "is_applicable": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q04_extra_fare_charged",
+        "query": "extra fare charged",
+        "collection_name": "ola_negative_reviews",
+        "is_applicable": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q05_payment_failed_transaction",
+        "query": "payment failed transaction",
+        "collection_name": "ola_negative_reviews",
+        "is_applicable": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q06_app_login_not_working",
+        "query": "app login not working",
+        "collection_name": "ola_negative_reviews",
+        "is_applicable": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q07_app_not_opening",
+        "query": "app not opening error",
+        "collection_name": "ola_negative_reviews",
+        "is_applicable": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q08_booking_cancelled_automatically",
+        "query": "booking cancelled automatically",
+        "collection_name": "ola_negative_reviews",
+        "is_applicable": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q09_customer_support_problem",
+        "query": "customer support problem",
+        "collection_name": "ola_negative_reviews",
+        "is_applicable": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q10_no_response_from_support",
+        "query": "no response from customer support",
+        "collection_name": "ola_negative_reviews",
+        "is_applicable": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q11_good_ride_experience",
+        "query": "good ride experience",
+        "collection_name": "ola_negative_reviews",
+        "is_applicable": false,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "hit_at_5": 0.0,
+        "mrr": 0.0,
+        "expected_sentiment": "positive",
+        "failure_reason": "collection scope mismatch"
+      },
+      {
+        "query_id": "q12_smooth_booking_experience",
+        "query": "smooth booking easy app",
+        "collection_name": "ola_negative_reviews",
+        "is_applicable": false,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "hit_at_5": 0.0,
+        "mrr": 0.0,
+        "expected_sentiment": "positive",
+        "failure_reason": "collection scope mismatch"
+      },
+      {
+        "query_id": "q13_polite_driver_positive",
+        "query": "polite driver good service",
+        "collection_name": "ola_negative_reviews",
+        "is_applicable": false,
+        "precision_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "hit_at_5": 0.0,
+        "mrr": 0.0,
+        "expected_sentiment": "positive",
+        "failure_reason": "collection scope mismatch"
+      },
+      {
+        "query_id": "q14_worst_app_negative",
+        "query": "worst app experience",
+        "collection_name": "ola_negative_reviews",
+        "is_applicable": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q15_driver_topic_negative",
+        "query": "driver ride complaints",
+        "collection_name": "ola_negative_reviews",
+        "is_applicable": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q16_app_topic_negative",
+        "query": "app working login issue",
+        "collection_name": "ola_negative_reviews",
+        "is_applicable": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q17_service_bad_customer",
+        "query": "bad customer service",
+        "collection_name": "ola_negative_reviews",
+        "is_applicable": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q18_cancellation_booking_failure",
+        "query": "cancellation booking failure",
+        "collection_name": "ola_negative_reviews",
+        "is_applicable": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      }
+    ],
+    "success_cases": [
+      {
+        "query_id": "q01_driver_cancelled_ride",
+        "query": "driver cancelled my ride",
+        "collection_name": "ola_all_reviews",
+        "is_applicable": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q02_rude_driver_behavior",
+        "query": "rude driver behavior",
+        "collection_name": "ola_all_reviews",
+        "is_applicable": true,
+        "precision_at_3": 0.6666666666666666,
+        "precision_at_5": 0.8,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q03_refund_not_received",
+        "query": "refund not received",
+        "collection_name": "ola_all_reviews",
+        "is_applicable": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q04_extra_fare_charged",
+        "query": "extra fare charged",
+        "collection_name": "ola_all_reviews",
+        "is_applicable": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q05_payment_failed_transaction",
+        "query": "payment failed transaction",
+        "collection_name": "ola_all_reviews",
+        "is_applicable": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      },
+      {
+        "query_id": "q06_app_login_not_working",
+        "query": "app login not working",
+        "collection_name": "ola_all_reviews",
+        "is_applicable": true,
+        "precision_at_3": 1.0,
+        "precision_at_5": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "expected_sentiment": "negative",
+        "failure_reason": ""
+      }
+    ],
+    "low_score_cases": [],
+    "scope_note": "Retrieval evaluation only; no LLM answer generation, no complete RAG, no Prompt Engineering, no Agent, and no Streamlit Dashboard."
+  },
+  "grounded_rag_summary_layer": {
+    "phase": "Phase 6",
+    "revision": "Phase 6.1",
+    "stage_name": "Grounded RAG Summary Layer",
+    "generation_mode": "mock",
+    "api_called": false,
+    "example_count": 5,
+    "example_queries": [
+      "driver cancelled my ride",
+      "refund payment issue extra charge",
+      "app login not working booking issue",
+      "customer support no response",
+      "good smooth ride experience"
+    ],
+    "boundaries": {
+      "agent_completed": false,
+      "streamlit_dashboard_completed": false,
+      "external_api_called": false,
+      "vectorstore_rebuilt": false,
+      "embedding_model_changed": false
+    },
+    "summary_logic": {
+      "sentiment_tone": "majority sentiment decides positive / negative / mixed / unclear wording",
+      "representative_evidence": "representative review prefers the dominant sentiment before falling back to top-ranked evidence",
+      "topic_metadata": "empty and unknown topic labels are ignored when selecting the main topic"
+    }
+  },
+  "openai_compatible_api_mode": {
+    "phase": "Phase 6.5",
+    "default_mode": "mock",
+    "api_mode_supported": true,
+    "external_api_called": false,
+    "fake_client_tested": true,
+    "fallback_to_mock_supported": true,
+    "example_count": 2
+  },
+  "summary_quality_evaluation": {
+    "phase": "Phase 6.6",
+    "stage_name": "RAG Summary Quality Evaluation / Hallucination Guard",
+    "generated_at": "2026-06-04T13:36:00",
+    "evaluation_type": "lightweight_engineering_guard",
+    "is_gold_benchmark": false,
+    "is_full_hallucination_evaluation": false,
+    "external_api_called": false,
+    "total_examples": 7,
+    "citation_validity_rate": 1.0,
+    "invalid_evidence_id_count": 0,
+    "examples_with_invalid_evidence_id": 0,
+    "schema_consistency_rate": 1.0,
+    "schema_missing_field_cases": [],
+    "unsupported_claim_case_count": 0,
+    "unsupported_claim_rate": 0.0,
+    "empty_evidence_case_count": 0,
+    "empty_evidence_pass_rate": 1.0,
+    "fallback_case_count": 0,
+    "parse_error_case_count": 0,
+    "api_called_case_count": 2,
+    "fake_client_or_api_path_case_count": 2,
+    "mixed_evidence_case_count": 4,
+    "mixed_evidence_warning_coverage": 0.75,
+    "positive_query_ranking_risk_cases": 1,
+    "grounding_checks_missing_field_cases": [],
+    "risk_cases": [
+      {
+        "query": "refund payment issue extra charge",
+        "source_file": "reports/api_summary_examples.json",
+        "source_phase": "Phase 6.5",
+        "example_index": 2,
+        "generation_mode": "api",
+        "api_called": true,
+        "external_api_called": false,
+        "fallback_to_mock": false,
+        "parse_error": false,
+        "citation_valid": true,
+        "invalid_evidence_ids": [],
+        "schema_check": {
+          "passed": true,
+          "missing_fields": []
+        },
+        "grounding_checks_completeness": {
+          "passed": true,
+          "missing_fields": []
+        },
+        "unsupported_claims": {
+          "has_high_risk_unsupported_claim": false,
+          "high_risk_patterns": [],
+          "has_cautionary_or_limitation_mention": false,
+          "cautionary_patterns": []
+        },
+        "empty_evidence_check": {
+          "is_empty_evidence_case": false,
+          "passed": true,
+          "has_limitations": true,
+          "has_warnings": true,
+          "evidence_used_empty": false,
+          "no_strong_business_summary": false
+        },
+        "mixed_evidence_check": {
+          "sentiment_counts": {
+            "positive": 2,
+            "negative": 3
+          },
+          "is_mixed_evidence": true,
+          "top1_sentiment": "positive",
+          "positive_query_top1_mismatch": false,
+          "has_mixed_evidence_warning": false
+        }
+      }
+    ],
+    "guard_limitations": [
+      "This is a lightweight rule-based engineering guard, not a human-labeled gold benchmark.",
+      "Unsupported-claim detection is pattern-based and can have false positives or false negatives.",
+      "Mixed-evidence detection uses sentiment metadata and query heuristics, not full semantic judgment.",
+      "No external API was called by this evaluator."
+    ],
+    "boundaries": {
+      "agent_completed": false,
+      "streamlit_dashboard_completed": false,
+      "phase7_completed": false,
+      "external_api_called": false,
+      "vectorstore_rebuilt": false,
+      "embedding_model_changed": false
+    },
+    "outputs": {
+      "results_json": "reports/summary_quality_evaluation_results.json",
+      "report_zh": "reports/summary_quality_evaluation_report_zh.md"
+    }
+  },
+  "real_api_summary_validation": {
+    "phase": "Phase 6.7",
+    "stage_name": "Real External LLM API Small-sample Validation",
+    "revision": "Phase 6.7.1",
+    "prompt_guard_revision": {
+      "mixed_evidence_warning_required": true,
+      "ranking_risk_warning_required": true,
+      "scope": "API prompt only; mock mode logic unchanged."
+    },
+    "provider": "deepseek",
+    "model": "deepseek-v4-pro",
+    "temperature": 0.0,
+    "timeout_seconds": 30.0,
+    "max_retries": 2,
+    "external_api_called": true,
+    "num_queries": 3,
+    "requested_queries": [
+      "driver cancelled my ride",
+      "refund payment issue extra charge",
+      "good smooth ride experience"
+    ],
+    "is_full_benchmark": false,
+    "is_open_domain_rag_benchmark": false,
+    "is_agent": false,
+    "quality_guard_summary": {
+      "total_examples": 3,
+      "citation_validity_rate": 1.0,
+      "invalid_evidence_id_count": 0,
+      "schema_consistency_rate": 1.0,
+      "unsupported_claim_case_count": 0,
+      "unsupported_claim_rate": 0.0,
+      "fallback_case_count": 0,
+      "parse_error_case_count": 0,
+      "mixed_evidence_case_count": 2,
+      "mixed_evidence_warning_coverage": 1.0,
+      "positive_query_ranking_risk_cases": 1
+    },
+    "boundaries": {
+      "agent_completed": false,
+      "streamlit_dashboard_completed": false,
+      "phase7_completed": false,
+      "vectorstore_rebuilt": false,
+      "embedding_model_changed": false,
+      "raw_data_modified": false
+    },
+    "notes": [
+      "This is a 3-query real external API smoke validation, not a full benchmark.",
+      "Phase 6.7.1 tightened the API prompt so mixed evidence and ranking risk should be explicit in warnings or limitations.",
+      "API keys, key prefixes, key lengths, request headers, and local secret file contents are not saved."
+    ]
+  }
+}

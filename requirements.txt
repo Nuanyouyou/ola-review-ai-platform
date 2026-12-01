@@ -1,0 +1,35 @@
+# Python 建议版本：3.10 或 3.11
+# 核心依赖锁版本，避免 Transformers / Streamlit 等运行时 API 变化导致项目不可复现
+
+pandas==2.2.3
+numpy==1.26.4
+scikit-learn==1.5.2
+scipy==1.13.1
+matplotlib==3.9.2
+seaborn==0.13.2
+joblib==1.4.2
+python-dotenv==1.0.1
+
+# NLP / Embedding / Fine-tuning
+sentence-transformers==3.0.1
+transformers==4.44.2
+datasets==2.21.0
+evaluate==0.4.3
+accelerate==0.33.0
+torch==2.4.1
+
+# Vector store
+chromadb==0.5.5
+
+# LLM API client
+openai==1.45.0
+httpx==0.27.2
+
+# Dashboard
+streamlit==1.39.0
+plotly==5.24.1
+wordcloud==1.9.3
+
+# Utilities
+tqdm==4.66.5
+pydantic==2.9.2

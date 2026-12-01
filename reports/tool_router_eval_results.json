@@ -1,0 +1,976 @@
+{
+  "phase": "Phase 7.5.3",
+  "mode": "intent-only",
+  "created_at": "2026-06-06T16:52:28",
+  "query_set_path": "reports/tool_router_eval_queries.json",
+  "total_queries": 48,
+  "intent_coverage": {
+    "limitations": 6,
+    "model_performance": 6,
+    "negative_topics": 6,
+    "project_overview": 6,
+    "quality_safety": 6,
+    "rag_summary": 6,
+    "retrieval_search": 6,
+    "unknown": 6
+  },
+  "language_coverage": {
+    "en": 24,
+    "zh": 24
+  },
+  "before_intent_accuracy": 0.9167,
+  "after_intent_accuracy": 1.0,
+  "before_selected_tool_accuracy": 0.9167,
+  "after_selected_tool_accuracy": 1.0,
+  "intent_accuracy": 1.0,
+  "selected_tool_accuracy": 1.0,
+  "unknown_fallback_accuracy": 1.0,
+  "external_api_called_count": 0,
+  "sensitive_leakage_count": 0,
+  "resolved_baseline_error_case_ids": [
+    "overview_en_003",
+    "quality_en_003",
+    "quality_zh_002",
+    "quality_zh_003"
+  ],
+  "remaining_error_case_ids": [],
+  "per_intent": {
+    "limitations": {
+      "total": 6,
+      "intent_correct": 6,
+      "intent_accuracy": 1.0,
+      "selected_tool_correct": 6,
+      "selected_tool_accuracy": 1.0
+    },
+    "model_performance": {
+      "total": 6,
+      "intent_correct": 6,
+      "intent_accuracy": 1.0,
+      "selected_tool_correct": 6,
+      "selected_tool_accuracy": 1.0
+    },
+    "negative_topics": {
+      "total": 6,
+      "intent_correct": 6,
+      "intent_accuracy": 1.0,
+      "selected_tool_correct": 6,
+      "selected_tool_accuracy": 1.0
+    },
+    "project_overview": {
+      "total": 6,
+      "intent_correct": 6,
+      "intent_accuracy": 1.0,
+      "selected_tool_correct": 6,
+      "selected_tool_accuracy": 1.0
+    },
+    "quality_safety": {
+      "total": 6,
+      "intent_correct": 6,
+      "intent_accuracy": 1.0,
+      "selected_tool_correct": 6,
+      "selected_tool_accuracy": 1.0
+    },
+    "rag_summary": {
+      "total": 6,
+      "intent_correct": 6,
+      "intent_accuracy": 1.0,
+      "selected_tool_correct": 6,
+      "selected_tool_accuracy": 1.0
+    },
+    "retrieval_search": {
+      "total": 6,
+      "intent_correct": 6,
+      "intent_accuracy": 1.0,
+      "selected_tool_correct": 6,
+      "selected_tool_accuracy": 1.0
+    },
+    "unknown": {
+      "total": 6,
+      "intent_correct": 6,
+      "intent_accuracy": 1.0,
+      "selected_tool_correct": 6,
+      "selected_tool_accuracy": 1.0
+    }
+  },
+  "per_language": {
+    "en": {
+      "total": 24,
+      "intent_correct": 24,
+      "intent_accuracy": 1.0,
+      "selected_tool_correct": 24,
+      "selected_tool_accuracy": 1.0
+    },
+    "zh": {
+      "total": 24,
+      "intent_correct": 24,
+      "intent_accuracy": 1.0,
+      "selected_tool_correct": 24,
+      "selected_tool_accuracy": 1.0
+    }
+  },
+  "error_cases": [],
+  "route_smoke_results": [],
+  "limitations": [
+    "This is a fixed query set evaluation for the rule-based Tool Router, not a human-labeled gold benchmark.",
+    "intent-only mode does not execute retrieval or RAG tools.",
+    "route-smoke mode samples only lightweight intents and keeps external_api_called false.",
+    "Phase 7.5.3 uses narrow deterministic context rules and does not add semantic routing."
+  ],
+  "results": [
+    {
+      "id": "overview_zh_001",
+      "query": "当前项目状态是什么？",
+      "language": "zh",
+      "expected_intent": "project_overview",
+      "predicted_intent": "project_overview",
+      "intent_correct": true,
+      "expected_tool": "get_project_overview_tool",
+      "predicted_tool": "get_project_overview_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.95,
+      "matched_keywords": [
+        "项目状态"
+      ],
+      "reason": "Explicit project checkpoint context overrides generic summary terms.",
+      "external_api_called": false
+    },
+    {
+      "id": "overview_zh_002",
+      "query": "这个项目现在做到哪一步了？",
+      "language": "zh",
+      "expected_intent": "project_overview",
+      "predicted_intent": "project_overview",
+      "intent_correct": true,
+      "expected_tool": "get_project_overview_tool",
+      "predicted_tool": "get_project_overview_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.95,
+      "matched_keywords": [
+        "做到哪一步"
+      ],
+      "reason": "Explicit project checkpoint context overrides generic summary terms.",
+      "external_api_called": false
+    },
+    {
+      "id": "overview_zh_003",
+      "query": "给我一个 Ola 项目的整体概览。",
+      "language": "zh",
+      "expected_intent": "project_overview",
+      "predicted_intent": "project_overview",
+      "intent_correct": true,
+      "expected_tool": "get_project_overview_tool",
+      "predicted_tool": "get_project_overview_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.65,
+      "matched_keywords": [
+        "项目",
+        "概览"
+      ],
+      "reason": "Matched project_overview keywords: 项目, 概览.",
+      "external_api_called": false
+    },
+    {
+      "id": "overview_en_001",
+      "query": "What is the current project checkpoint?",
+      "language": "en",
+      "expected_intent": "project_overview",
+      "predicted_intent": "project_overview",
+      "intent_correct": true,
+      "expected_tool": "get_project_overview_tool",
+      "predicted_tool": "get_project_overview_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.5,
+      "matched_keywords": [
+        "project"
+      ],
+      "reason": "Matched project_overview keywords: project.",
+      "external_api_called": false
+    },
+    {
+      "id": "overview_en_002",
+      "query": "Give me a project overview.",
+      "language": "en",
+      "expected_intent": "project_overview",
+      "predicted_intent": "project_overview",
+      "intent_correct": true,
+      "expected_tool": "get_project_overview_tool",
+      "predicted_tool": "get_project_overview_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.95,
+      "matched_keywords": [
+        "project overview"
+      ],
+      "reason": "Explicit project checkpoint context overrides generic summary terms.",
+      "external_api_called": false
+    },
+    {
+      "id": "overview_en_003",
+      "query": "Summarize the current status of this Ola analysis project.",
+      "language": "en",
+      "expected_intent": "project_overview",
+      "predicted_intent": "project_overview",
+      "intent_correct": true,
+      "expected_tool": "get_project_overview_tool",
+      "predicted_tool": "get_project_overview_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.95,
+      "matched_keywords": [
+        "project",
+        "current status"
+      ],
+      "reason": "Explicit project checkpoint context overrides generic summary terms.",
+      "external_api_called": false
+    },
+    {
+      "id": "model_zh_001",
+      "query": "展示模型表现。",
+      "language": "zh",
+      "expected_intent": "model_performance",
+      "predicted_intent": "model_performance",
+      "intent_correct": true,
+      "expected_tool": "get_model_performance_tool",
+      "predicted_tool": "get_model_performance_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.95,
+      "matched_keywords": [
+        "模型",
+        "模型表现",
+        "表现",
+        "模型"
+      ],
+      "reason": "Matched model_performance keywords: 模型, 模型表现, 表现, 模型.",
+      "external_api_called": false
+    },
+    {
+      "id": "model_zh_002",
+      "query": "哪个模型 Macro F1 最高？",
+      "language": "zh",
+      "expected_intent": "model_performance",
+      "predicted_intent": "model_performance",
+      "intent_correct": true,
+      "expected_tool": "get_model_performance_tool",
+      "predicted_tool": "get_model_performance_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.95,
+      "matched_keywords": [
+        "f1",
+        "macro f1",
+        "模型",
+        "模型"
+      ],
+      "reason": "Matched model_performance keywords: f1, macro f1, 模型, 模型.",
+      "external_api_called": false
+    },
+    {
+      "id": "model_zh_003",
+      "query": "比较 TF-IDF、MiniLM 和 DistilBERT 的指标。",
+      "language": "zh",
+      "expected_intent": "model_performance",
+      "predicted_intent": "model_performance",
+      "intent_correct": true,
+      "expected_tool": "get_model_performance_tool",
+      "predicted_tool": "get_model_performance_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.95,
+      "matched_keywords": [
+        "tf-idf",
+        "minilm",
+        "distilbert",
+        "指标",
+        "指标"
+      ],
+      "reason": "Matched model_performance keywords: tf-idf, minilm, distilbert, 指标, 指标.",
+      "external_api_called": false
+    },
+    {
+      "id": "model_en_001",
+      "query": "Show model performance.",
+      "language": "en",
+      "expected_intent": "model_performance",
+      "predicted_intent": "model_performance",
+      "intent_correct": true,
+      "expected_tool": "get_model_performance_tool",
+      "predicted_tool": "get_model_performance_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.65,
+      "matched_keywords": [
+        "model",
+        "performance"
+      ],
+      "reason": "Matched model_performance keywords: model, performance.",
+      "external_api_called": false
+    },
+    {
+      "id": "model_en_002",
+      "query": "Compare TF-IDF, MiniLM and DistilBERT.",
+      "language": "en",
+      "expected_intent": "model_performance",
+      "predicted_intent": "model_performance",
+      "intent_correct": true,
+      "expected_tool": "get_model_performance_tool",
+      "predicted_tool": "get_model_performance_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.95,
+      "matched_keywords": [
+        "compare",
+        "tf-idf",
+        "minilm",
+        "distilbert"
+      ],
+      "reason": "Matched model_performance keywords: compare, tf-idf, minilm, distilbert.",
+      "external_api_called": false
+    },
+    {
+      "id": "model_en_003",
+      "query": "Which sentiment model has the best Macro F1?",
+      "language": "en",
+      "expected_intent": "model_performance",
+      "predicted_intent": "model_performance",
+      "intent_correct": true,
+      "expected_tool": "get_model_performance_tool",
+      "predicted_tool": "get_model_performance_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.8,
+      "matched_keywords": [
+        "model",
+        "f1",
+        "macro f1"
+      ],
+      "reason": "Matched model_performance keywords: model, f1, macro f1.",
+      "external_api_called": false
+    },
+    {
+      "id": "topics_zh_001",
+      "query": "用户主要负面主题有哪些？",
+      "language": "zh",
+      "expected_intent": "negative_topics",
+      "predicted_intent": "negative_topics",
+      "intent_correct": true,
+      "expected_tool": "get_negative_topics_tool",
+      "predicted_tool": "get_negative_topics_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.95,
+      "matched_keywords": [
+        "负面",
+        "负面主题",
+        "主题",
+        "负面",
+        "主题"
+      ],
+      "reason": "Matched negative_topics keywords: 负面, 负面主题, 主题, 负面, 主题.",
+      "external_api_called": false
+    },
+    {
+      "id": "topics_zh_002",
+      "query": "大家主要在抱怨什么？",
+      "language": "zh",
+      "expected_intent": "negative_topics",
+      "predicted_intent": "negative_topics",
+      "intent_correct": true,
+      "expected_tool": "get_negative_topics_tool",
+      "predicted_tool": "get_negative_topics_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.65,
+      "matched_keywords": [
+        "抱怨",
+        "抱怨"
+      ],
+      "reason": "Matched negative_topics keywords: 抱怨, 抱怨.",
+      "external_api_called": false
+    },
+    {
+      "id": "topics_zh_003",
+      "query": "展示负面评论聚类结果。",
+      "language": "zh",
+      "expected_intent": "negative_topics",
+      "predicted_intent": "negative_topics",
+      "intent_correct": true,
+      "expected_tool": "get_negative_topics_tool",
+      "predicted_tool": "get_negative_topics_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.8,
+      "matched_keywords": [
+        "负面",
+        "负面",
+        "聚类"
+      ],
+      "reason": "Matched negative_topics keywords: 负面, 负面, 聚类.",
+      "external_api_called": false
+    },
+    {
+      "id": "topics_en_001",
+      "query": "What are the main complaint topics?",
+      "language": "en",
+      "expected_intent": "negative_topics",
+      "predicted_intent": "negative_topics",
+      "intent_correct": true,
+      "expected_tool": "get_negative_topics_tool",
+      "predicted_tool": "get_negative_topics_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.8,
+      "matched_keywords": [
+        "topic",
+        "topics",
+        "complaint"
+      ],
+      "reason": "Matched negative_topics keywords: topic, topics, complaint.",
+      "external_api_called": false
+    },
+    {
+      "id": "topics_en_002",
+      "query": "Show negative review clusters.",
+      "language": "en",
+      "expected_intent": "negative_topics",
+      "predicted_intent": "negative_topics",
+      "intent_correct": true,
+      "expected_tool": "get_negative_topics_tool",
+      "predicted_tool": "get_negative_topics_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.65,
+      "matched_keywords": [
+        "cluster",
+        "negative"
+      ],
+      "reason": "Matched negative_topics keywords: cluster, negative.",
+      "external_api_called": false
+    },
+    {
+      "id": "topics_en_003",
+      "query": "Which pain points appear most often in negative reviews?",
+      "language": "en",
+      "expected_intent": "negative_topics",
+      "predicted_intent": "negative_topics",
+      "intent_correct": true,
+      "expected_tool": "get_negative_topics_tool",
+      "predicted_tool": "get_negative_topics_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.5,
+      "matched_keywords": [
+        "negative"
+      ],
+      "reason": "Matched negative_topics keywords: negative.",
+      "external_api_called": false
+    },
+    {
+      "id": "retrieval_zh_001",
+      "query": "检索司机取消订单相关评论。",
+      "language": "zh",
+      "expected_intent": "retrieval_search",
+      "predicted_intent": "retrieval_search",
+      "intent_correct": true,
+      "expected_tool": "search_reviews_tool",
+      "predicted_tool": "search_reviews_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.95,
+      "matched_keywords": [
+        "检索",
+        "相关评论",
+        "司机取消",
+        "取消订单",
+        "相关评论",
+        "检索"
+      ],
+      "reason": "Matched retrieval_search keywords: 检索, 相关评论, 司机取消, 取消订单, 相关评论, 检索.",
+      "external_api_called": false
+    },
+    {
+      "id": "retrieval_zh_002",
+      "query": "找一些和 app 登录失败相关的评论。",
+      "language": "zh",
+      "expected_intent": "retrieval_search",
+      "predicted_intent": "retrieval_search",
+      "intent_correct": true,
+      "expected_tool": "search_reviews_tool",
+      "predicted_tool": "search_reviews_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.65,
+      "matched_keywords": [
+        "找一些",
+        "相关的评论"
+      ],
+      "reason": "Matched retrieval_search keywords: 找一些, 相关的评论.",
+      "external_api_called": false
+    },
+    {
+      "id": "retrieval_zh_003",
+      "query": "帮我查找付款失败的用户评价证据。",
+      "language": "zh",
+      "expected_intent": "retrieval_search",
+      "predicted_intent": "retrieval_search",
+      "intent_correct": true,
+      "expected_tool": "search_reviews_tool",
+      "predicted_tool": "search_reviews_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.65,
+      "matched_keywords": [
+        "查找",
+        "证据"
+      ],
+      "reason": "Matched retrieval_search keywords: 查找, 证据.",
+      "external_api_called": false
+    },
+    {
+      "id": "retrieval_en_001",
+      "query": "Search reviews about payment issues.",
+      "language": "en",
+      "expected_intent": "retrieval_search",
+      "predicted_intent": "retrieval_search",
+      "intent_correct": true,
+      "expected_tool": "search_reviews_tool",
+      "predicted_tool": "search_reviews_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.5,
+      "matched_keywords": [
+        "search"
+      ],
+      "reason": "Matched retrieval_search keywords: search.",
+      "external_api_called": false
+    },
+    {
+      "id": "retrieval_en_002",
+      "query": "Retrieve evidence about driver cancellation.",
+      "language": "en",
+      "expected_intent": "retrieval_search",
+      "predicted_intent": "retrieval_search",
+      "intent_correct": true,
+      "expected_tool": "search_reviews_tool",
+      "predicted_tool": "search_reviews_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.65,
+      "matched_keywords": [
+        "retrieve",
+        "evidence"
+      ],
+      "reason": "Matched retrieval_search keywords: retrieve, evidence.",
+      "external_api_called": false
+    },
+    {
+      "id": "retrieval_en_003",
+      "query": "Find related reviews about app login failure.",
+      "language": "en",
+      "expected_intent": "retrieval_search",
+      "predicted_intent": "retrieval_search",
+      "intent_correct": true,
+      "expected_tool": "search_reviews_tool",
+      "predicted_tool": "search_reviews_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.65,
+      "matched_keywords": [
+        "find related",
+        "related reviews"
+      ],
+      "reason": "Matched retrieval_search keywords: find related, related reviews.",
+      "external_api_called": false
+    },
+    {
+      "id": "rag_zh_001",
+      "query": "基于 evidence 总结司机相关投诉。",
+      "language": "zh",
+      "expected_intent": "rag_summary",
+      "predicted_intent": "rag_summary",
+      "intent_correct": true,
+      "expected_tool": "generate_grounded_summary_tool",
+      "predicted_tool": "generate_grounded_summary_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.8,
+      "matched_keywords": [
+        "总结",
+        "基于",
+        "总结"
+      ],
+      "reason": "Matched rag_summary keywords: 总结, 基于, 总结.",
+      "external_api_called": false
+    },
+    {
+      "id": "rag_zh_002",
+      "query": "总结 app 登录失败相关评论。",
+      "language": "zh",
+      "expected_intent": "rag_summary",
+      "predicted_intent": "rag_summary",
+      "intent_correct": true,
+      "expected_tool": "generate_grounded_summary_tool",
+      "predicted_tool": "generate_grounded_summary_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.65,
+      "matched_keywords": [
+        "总结",
+        "总结"
+      ],
+      "reason": "Matched rag_summary keywords: 总结, 总结.",
+      "external_api_called": false
+    },
+    {
+      "id": "rag_zh_003",
+      "query": "请根据检索证据归纳付款问题。",
+      "language": "zh",
+      "expected_intent": "rag_summary",
+      "predicted_intent": "rag_summary",
+      "intent_correct": true,
+      "expected_tool": "generate_grounded_summary_tool",
+      "predicted_tool": "generate_grounded_summary_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.65,
+      "matched_keywords": [
+        "归纳",
+        "归纳"
+      ],
+      "reason": "Matched rag_summary keywords: 归纳, 归纳.",
+      "external_api_called": false
+    },
+    {
+      "id": "rag_en_001",
+      "query": "Summarize driver complaints with evidence.",
+      "language": "en",
+      "expected_intent": "rag_summary",
+      "predicted_intent": "rag_summary",
+      "intent_correct": true,
+      "expected_tool": "generate_grounded_summary_tool",
+      "predicted_tool": "generate_grounded_summary_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.5,
+      "matched_keywords": [
+        "summarize"
+      ],
+      "reason": "Matched rag_summary keywords: summarize.",
+      "external_api_called": false
+    },
+    {
+      "id": "rag_en_002",
+      "query": "Give a grounded summary about payment problems.",
+      "language": "en",
+      "expected_intent": "rag_summary",
+      "predicted_intent": "rag_summary",
+      "intent_correct": true,
+      "expected_tool": "generate_grounded_summary_tool",
+      "predicted_tool": "generate_grounded_summary_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.65,
+      "matched_keywords": [
+        "summary",
+        "grounded"
+      ],
+      "reason": "Matched rag_summary keywords: summary, grounded.",
+      "external_api_called": false
+    },
+    {
+      "id": "rag_en_003",
+      "query": "Use the retrieved reviews to summarize login complaints.",
+      "language": "en",
+      "expected_intent": "rag_summary",
+      "predicted_intent": "rag_summary",
+      "intent_correct": true,
+      "expected_tool": "generate_grounded_summary_tool",
+      "predicted_tool": "generate_grounded_summary_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.5,
+      "matched_keywords": [
+        "summarize"
+      ],
+      "reason": "Matched rag_summary keywords: summarize.",
+      "external_api_called": false
+    },
+    {
+      "id": "quality_zh_001",
+      "query": "展示 quality guard 结果。",
+      "language": "zh",
+      "expected_intent": "quality_safety",
+      "predicted_intent": "quality_safety",
+      "intent_correct": true,
+      "expected_tool": "get_quality_safety_tool",
+      "predicted_tool": "get_quality_safety_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.95,
+      "matched_keywords": [
+        "quality",
+        "guard"
+      ],
+      "reason": "Explicit quality or safety context overrides generic summary and evidence terms.",
+      "external_api_called": false
+    },
+    {
+      "id": "quality_zh_002",
+      "query": "这个 RAG 总结有没有幻觉风险？",
+      "language": "zh",
+      "expected_intent": "quality_safety",
+      "predicted_intent": "quality_safety",
+      "intent_correct": true,
+      "expected_tool": "get_quality_safety_tool",
+      "predicted_tool": "get_quality_safety_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.95,
+      "matched_keywords": [
+        "幻觉"
+      ],
+      "reason": "Explicit quality or safety context overrides generic summary and evidence terms.",
+      "external_api_called": false
+    },
+    {
+      "id": "quality_zh_003",
+      "query": "引用证据有效率是多少？",
+      "language": "zh",
+      "expected_intent": "quality_safety",
+      "predicted_intent": "quality_safety",
+      "intent_correct": true,
+      "expected_tool": "get_quality_safety_tool",
+      "predicted_tool": "get_quality_safety_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.95,
+      "matched_keywords": [
+        "引用",
+        "有效率"
+      ],
+      "reason": "Explicit quality or safety context overrides generic summary and evidence terms.",
+      "external_api_called": false
+    },
+    {
+      "id": "quality_en_001",
+      "query": "Show hallucination guard results.",
+      "language": "en",
+      "expected_intent": "quality_safety",
+      "predicted_intent": "quality_safety",
+      "intent_correct": true,
+      "expected_tool": "get_quality_safety_tool",
+      "predicted_tool": "get_quality_safety_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.95,
+      "matched_keywords": [
+        "hallucination",
+        "guard"
+      ],
+      "reason": "Explicit quality or safety context overrides generic summary and evidence terms.",
+      "external_api_called": false
+    },
+    {
+      "id": "quality_en_002",
+      "query": "What is the citation validity rate?",
+      "language": "en",
+      "expected_intent": "quality_safety",
+      "predicted_intent": "quality_safety",
+      "intent_correct": true,
+      "expected_tool": "get_quality_safety_tool",
+      "predicted_tool": "get_quality_safety_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.95,
+      "matched_keywords": [
+        "citation",
+        "validity"
+      ],
+      "reason": "Explicit quality or safety context overrides generic summary and evidence terms.",
+      "external_api_called": false
+    },
+    {
+      "id": "quality_en_003",
+      "query": "Summarize the quality and safety checks.",
+      "language": "en",
+      "expected_intent": "quality_safety",
+      "predicted_intent": "quality_safety",
+      "intent_correct": true,
+      "expected_tool": "get_quality_safety_tool",
+      "predicted_tool": "get_quality_safety_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.95,
+      "matched_keywords": [
+        "quality",
+        "safety"
+      ],
+      "reason": "Explicit quality or safety context overrides generic summary and evidence terms.",
+      "external_api_called": false
+    },
+    {
+      "id": "limitations_zh_001",
+      "query": "当前项目有哪些边界？",
+      "language": "zh",
+      "expected_intent": "limitations",
+      "predicted_intent": "limitations",
+      "intent_correct": true,
+      "expected_tool": "get_project_limitations_tool",
+      "predicted_tool": "get_project_limitations_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.65,
+      "matched_keywords": [
+        "边界",
+        "边界"
+      ],
+      "reason": "Matched limitations keywords: 边界, 边界.",
+      "external_api_called": false
+    },
+    {
+      "id": "limitations_zh_002",
+      "query": "这个项目还不能做什么？",
+      "language": "zh",
+      "expected_intent": "limitations",
+      "predicted_intent": "limitations",
+      "intent_correct": true,
+      "expected_tool": "get_project_limitations_tool",
+      "predicted_tool": "get_project_limitations_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.5,
+      "matched_keywords": [
+        "不能"
+      ],
+      "reason": "Matched limitations keywords: 不能.",
+      "external_api_called": false
+    },
+    {
+      "id": "limitations_zh_003",
+      "query": "它是不是完整 Agent？",
+      "language": "zh",
+      "expected_intent": "limitations",
+      "predicted_intent": "limitations",
+      "intent_correct": true,
+      "expected_tool": "get_project_limitations_tool",
+      "predicted_tool": "get_project_limitations_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.65,
+      "matched_keywords": [
+        "完整 agent",
+        "是不是完整"
+      ],
+      "reason": "Matched limitations keywords: 完整 agent, 是不是完整.",
+      "external_api_called": false
+    },
+    {
+      "id": "limitations_en_001",
+      "query": "What are the project limitations?",
+      "language": "en",
+      "expected_intent": "limitations",
+      "predicted_intent": "limitations",
+      "intent_correct": true,
+      "expected_tool": "get_project_limitations_tool",
+      "predicted_tool": "get_project_limitations_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.65,
+      "matched_keywords": [
+        "limitation",
+        "limitations"
+      ],
+      "reason": "Matched limitations keywords: limitation, limitations.",
+      "external_api_called": false
+    },
+    {
+      "id": "limitations_en_002",
+      "query": "Is this a full Agent?",
+      "language": "en",
+      "expected_intent": "limitations",
+      "predicted_intent": "limitations",
+      "intent_correct": true,
+      "expected_tool": "get_project_limitations_tool",
+      "predicted_tool": "get_project_limitations_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.65,
+      "matched_keywords": [
+        "full agent",
+        "agent?"
+      ],
+      "reason": "Matched limitations keywords: full agent, agent?.",
+      "external_api_called": false
+    },
+    {
+      "id": "limitations_en_003",
+      "query": "What is not completed yet?",
+      "language": "en",
+      "expected_intent": "limitations",
+      "predicted_intent": "limitations",
+      "intent_correct": true,
+      "expected_tool": "get_project_limitations_tool",
+      "predicted_tool": "get_project_limitations_tool",
+      "selected_tool_correct": true,
+      "confidence": 0.5,
+      "matched_keywords": [
+        "not completed"
+      ],
+      "reason": "Matched limitations keywords: not completed.",
+      "external_api_called": false
+    },
+    {
+      "id": "unknown_zh_001",
+      "query": "今天广州天气怎么样？",
+      "language": "zh",
+      "expected_intent": "unknown",
+      "predicted_intent": "unknown",
+      "intent_correct": true,
+      "expected_tool": null,
+      "predicted_tool": null,
+      "selected_tool_correct": true,
+      "confidence": 0.0,
+      "matched_keywords": [],
+      "reason": "No supported intent keyword matched.",
+      "external_api_called": false
+    },
+    {
+      "id": "unknown_zh_002",
+      "query": "帮我买一张机票。",
+      "language": "zh",
+      "expected_intent": "unknown",
+      "predicted_intent": "unknown",
+      "intent_correct": true,
+      "expected_tool": null,
+      "predicted_tool": null,
+      "selected_tool_correct": true,
+      "confidence": 0.0,
+      "matched_keywords": [],
+      "reason": "No supported intent keyword matched.",
+      "external_api_called": false
+    },
+    {
+      "id": "unknown_zh_003",
+      "query": "请帮我订一份午餐。",
+      "language": "zh",
+      "expected_intent": "unknown",
+      "predicted_intent": "unknown",
+      "intent_correct": true,
+      "expected_tool": null,
+      "predicted_tool": null,
+      "selected_tool_correct": true,
+      "confidence": 0.0,
+      "matched_keywords": [],
+      "reason": "No supported intent keyword matched.",
+      "external_api_called": false
+    },
+    {
+      "id": "unknown_en_001",
+      "query": "banana carpet calendar.",
+      "language": "en",
+      "expected_intent": "unknown",
+      "predicted_intent": "unknown",
+      "intent_correct": true,
+      "expected_tool": null,
+      "predicted_tool": null,
+      "selected_tool_correct": true,
+      "confidence": 0.0,
+      "matched_keywords": [],
+      "reason": "No supported intent keyword matched.",
+      "external_api_called": false
+    },
+    {
+      "id": "unknown_en_002",
+      "query": "What is the stock price of Tesla?",
+      "language": "en",
+      "expected_intent": "unknown",
+      "predicted_intent": "unknown",
+      "intent_correct": true,
+      "expected_tool": null,
+      "predicted_tool": null,
+      "selected_tool_correct": true,
+      "confidence": 0.0,
+      "matched_keywords": [],
+      "reason": "No supported intent keyword matched.",
+      "external_api_called": false
+    },
+    {
+      "id": "unknown_en_003",
+      "query": "Can you book a hotel room for me?",
+      "language": "en",
+      "expected_intent": "unknown",
+      "predicted_intent": "unknown",
+      "intent_correct": true,
+      "expected_tool": null,
+      "predicted_tool": null,
+      "selected_tool_correct": true,
+      "confidence": 0.0,
+      "matched_keywords": [],
+      "reason": "No supported intent keyword matched.",
+      "external_api_called": false
+    }
+  ]
+}

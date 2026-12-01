@@ -1,0 +1,386 @@
+[
+  {
+    "id": "overview_zh_001",
+    "query": "当前项目状态是什么？",
+    "language": "zh",
+    "expected_intent": "project_overview",
+    "expected_tool": "get_project_overview_tool",
+    "notes": "中文项目状态问题"
+  },
+  {
+    "id": "overview_zh_002",
+    "query": "这个项目现在做到哪一步了？",
+    "language": "zh",
+    "expected_intent": "project_overview",
+    "expected_tool": "get_project_overview_tool",
+    "notes": "自然表达的阶段查询"
+  },
+  {
+    "id": "overview_zh_003",
+    "query": "给我一个 Ola 项目的整体概览。",
+    "language": "zh",
+    "expected_intent": "project_overview",
+    "expected_tool": "get_project_overview_tool",
+    "notes": "中文概览请求"
+  },
+  {
+    "id": "overview_en_001",
+    "query": "What is the current project checkpoint?",
+    "language": "en",
+    "expected_intent": "project_overview",
+    "expected_tool": "get_project_overview_tool",
+    "notes": "English checkpoint query"
+  },
+  {
+    "id": "overview_en_002",
+    "query": "Give me a project overview.",
+    "language": "en",
+    "expected_intent": "project_overview",
+    "expected_tool": "get_project_overview_tool",
+    "notes": "English overview request"
+  },
+  {
+    "id": "overview_en_003",
+    "query": "Summarize the current status of this Ola analysis project.",
+    "language": "en",
+    "expected_intent": "project_overview",
+    "expected_tool": "get_project_overview_tool",
+    "notes": "English status summary request"
+  },
+  {
+    "id": "model_zh_001",
+    "query": "展示模型表现。",
+    "language": "zh",
+    "expected_intent": "model_performance",
+    "expected_tool": "get_model_performance_tool",
+    "notes": "中文模型表现请求"
+  },
+  {
+    "id": "model_zh_002",
+    "query": "哪个模型 Macro F1 最高？",
+    "language": "zh",
+    "expected_intent": "model_performance",
+    "expected_tool": "get_model_performance_tool",
+    "notes": "中文 Macro F1 查询"
+  },
+  {
+    "id": "model_zh_003",
+    "query": "比较 TF-IDF、MiniLM 和 DistilBERT 的指标。",
+    "language": "zh",
+    "expected_intent": "model_performance",
+    "expected_tool": "get_model_performance_tool",
+    "notes": "中文模型对比问题"
+  },
+  {
+    "id": "model_en_001",
+    "query": "Show model performance.",
+    "language": "en",
+    "expected_intent": "model_performance",
+    "expected_tool": "get_model_performance_tool",
+    "notes": "English performance query"
+  },
+  {
+    "id": "model_en_002",
+    "query": "Compare TF-IDF, MiniLM and DistilBERT.",
+    "language": "en",
+    "expected_intent": "model_performance",
+    "expected_tool": "get_model_performance_tool",
+    "notes": "English model comparison"
+  },
+  {
+    "id": "model_en_003",
+    "query": "Which sentiment model has the best Macro F1?",
+    "language": "en",
+    "expected_intent": "model_performance",
+    "expected_tool": "get_model_performance_tool",
+    "notes": "English metric ranking query"
+  },
+  {
+    "id": "topics_zh_001",
+    "query": "用户主要负面主题有哪些？",
+    "language": "zh",
+    "expected_intent": "negative_topics",
+    "expected_tool": "get_negative_topics_tool",
+    "notes": "中文负面主题请求"
+  },
+  {
+    "id": "topics_zh_002",
+    "query": "大家主要在抱怨什么？",
+    "language": "zh",
+    "expected_intent": "negative_topics",
+    "expected_tool": "get_negative_topics_tool",
+    "notes": "自然表达的投诉主题问题"
+  },
+  {
+    "id": "topics_zh_003",
+    "query": "展示负面评论聚类结果。",
+    "language": "zh",
+    "expected_intent": "negative_topics",
+    "expected_tool": "get_negative_topics_tool",
+    "notes": "中文聚类结果查询"
+  },
+  {
+    "id": "topics_en_001",
+    "query": "What are the main complaint topics?",
+    "language": "en",
+    "expected_intent": "negative_topics",
+    "expected_tool": "get_negative_topics_tool",
+    "notes": "English complaint topic query"
+  },
+  {
+    "id": "topics_en_002",
+    "query": "Show negative review clusters.",
+    "language": "en",
+    "expected_intent": "negative_topics",
+    "expected_tool": "get_negative_topics_tool",
+    "notes": "English clustering query"
+  },
+  {
+    "id": "topics_en_003",
+    "query": "Which pain points appear most often in negative reviews?",
+    "language": "en",
+    "expected_intent": "negative_topics",
+    "expected_tool": "get_negative_topics_tool",
+    "notes": "English pain-point wording"
+  },
+  {
+    "id": "retrieval_zh_001",
+    "query": "检索司机取消订单相关评论。",
+    "language": "zh",
+    "expected_intent": "retrieval_search",
+    "expected_tool": "search_reviews_tool",
+    "notes": "中文检索请求"
+  },
+  {
+    "id": "retrieval_zh_002",
+    "query": "找一些和 app 登录失败相关的评论。",
+    "language": "zh",
+    "expected_intent": "retrieval_search",
+    "expected_tool": "search_reviews_tool",
+    "notes": "中文自然表达的搜索请求"
+  },
+  {
+    "id": "retrieval_zh_003",
+    "query": "帮我查找付款失败的用户评价证据。",
+    "language": "zh",
+    "expected_intent": "retrieval_search",
+    "expected_tool": "search_reviews_tool",
+    "notes": "中文证据检索请求"
+  },
+  {
+    "id": "retrieval_en_001",
+    "query": "Search reviews about payment issues.",
+    "language": "en",
+    "expected_intent": "retrieval_search",
+    "expected_tool": "search_reviews_tool",
+    "notes": "English search query"
+  },
+  {
+    "id": "retrieval_en_002",
+    "query": "Retrieve evidence about driver cancellation.",
+    "language": "en",
+    "expected_intent": "retrieval_search",
+    "expected_tool": "search_reviews_tool",
+    "notes": "English evidence retrieval"
+  },
+  {
+    "id": "retrieval_en_003",
+    "query": "Find related reviews about app login failure.",
+    "language": "en",
+    "expected_intent": "retrieval_search",
+    "expected_tool": "search_reviews_tool",
+    "notes": "English related-review wording"
+  },
+  {
+    "id": "rag_zh_001",
+    "query": "基于 evidence 总结司机相关投诉。",
+    "language": "zh",
+    "expected_intent": "rag_summary",
+    "expected_tool": "generate_grounded_summary_tool",
+    "notes": "中文 grounded summary 请求"
+  },
+  {
+    "id": "rag_zh_002",
+    "query": "总结 app 登录失败相关评论。",
+    "language": "zh",
+    "expected_intent": "rag_summary",
+    "expected_tool": "generate_grounded_summary_tool",
+    "notes": "中文总结请求"
+  },
+  {
+    "id": "rag_zh_003",
+    "query": "请根据检索证据归纳付款问题。",
+    "language": "zh",
+    "expected_intent": "rag_summary",
+    "expected_tool": "generate_grounded_summary_tool",
+    "notes": "中文证据归纳请求"
+  },
+  {
+    "id": "rag_en_001",
+    "query": "Summarize driver complaints with evidence.",
+    "language": "en",
+    "expected_intent": "rag_summary",
+    "expected_tool": "generate_grounded_summary_tool",
+    "notes": "English evidence summary"
+  },
+  {
+    "id": "rag_en_002",
+    "query": "Give a grounded summary about payment problems.",
+    "language": "en",
+    "expected_intent": "rag_summary",
+    "expected_tool": "generate_grounded_summary_tool",
+    "notes": "English grounded summary"
+  },
+  {
+    "id": "rag_en_003",
+    "query": "Use the retrieved reviews to summarize login complaints.",
+    "language": "en",
+    "expected_intent": "rag_summary",
+    "expected_tool": "generate_grounded_summary_tool",
+    "notes": "English retrieved-review summary"
+  },
+  {
+    "id": "quality_zh_001",
+    "query": "展示 quality guard 结果。",
+    "language": "zh",
+    "expected_intent": "quality_safety",
+    "expected_tool": "get_quality_safety_tool",
+    "notes": "中文质量护栏查询"
+  },
+  {
+    "id": "quality_zh_002",
+    "query": "这个 RAG 总结有没有幻觉风险？",
+    "language": "zh",
+    "expected_intent": "quality_safety",
+    "expected_tool": "get_quality_safety_tool",
+    "notes": "中文幻觉风险问题"
+  },
+  {
+    "id": "quality_zh_003",
+    "query": "引用证据有效率是多少？",
+    "language": "zh",
+    "expected_intent": "quality_safety",
+    "expected_tool": "get_quality_safety_tool",
+    "notes": "中文 citation 指标查询"
+  },
+  {
+    "id": "quality_en_001",
+    "query": "Show hallucination guard results.",
+    "language": "en",
+    "expected_intent": "quality_safety",
+    "expected_tool": "get_quality_safety_tool",
+    "notes": "English hallucination guard query"
+  },
+  {
+    "id": "quality_en_002",
+    "query": "What is the citation validity rate?",
+    "language": "en",
+    "expected_intent": "quality_safety",
+    "expected_tool": "get_quality_safety_tool",
+    "notes": "English citation metric query"
+  },
+  {
+    "id": "quality_en_003",
+    "query": "Summarize the quality and safety checks.",
+    "language": "en",
+    "expected_intent": "quality_safety",
+    "expected_tool": "get_quality_safety_tool",
+    "notes": "English safety-check summary"
+  },
+  {
+    "id": "limitations_zh_001",
+    "query": "当前项目有哪些边界？",
+    "language": "zh",
+    "expected_intent": "limitations",
+    "expected_tool": "get_project_limitations_tool",
+    "notes": "中文边界查询"
+  },
+  {
+    "id": "limitations_zh_002",
+    "query": "这个项目还不能做什么？",
+    "language": "zh",
+    "expected_intent": "limitations",
+    "expected_tool": "get_project_limitations_tool",
+    "notes": "中文未完成能力查询"
+  },
+  {
+    "id": "limitations_zh_003",
+    "query": "它是不是完整 Agent？",
+    "language": "zh",
+    "expected_intent": "limitations",
+    "expected_tool": "get_project_limitations_tool",
+    "notes": "中文 Agent 边界问题"
+  },
+  {
+    "id": "limitations_en_001",
+    "query": "What are the project limitations?",
+    "language": "en",
+    "expected_intent": "limitations",
+    "expected_tool": "get_project_limitations_tool",
+    "notes": "English limitations query"
+  },
+  {
+    "id": "limitations_en_002",
+    "query": "Is this a full Agent?",
+    "language": "en",
+    "expected_intent": "limitations",
+    "expected_tool": "get_project_limitations_tool",
+    "notes": "English Agent boundary"
+  },
+  {
+    "id": "limitations_en_003",
+    "query": "What is not completed yet?",
+    "language": "en",
+    "expected_intent": "limitations",
+    "expected_tool": "get_project_limitations_tool",
+    "notes": "English unfinished-work query"
+  },
+  {
+    "id": "unknown_zh_001",
+    "query": "今天广州天气怎么样？",
+    "language": "zh",
+    "expected_intent": "unknown",
+    "expected_tool": null,
+    "notes": "项目不支持天气查询"
+  },
+  {
+    "id": "unknown_zh_002",
+    "query": "帮我买一张机票。",
+    "language": "zh",
+    "expected_intent": "unknown",
+    "expected_tool": null,
+    "notes": "项目不支持订票"
+  },
+  {
+    "id": "unknown_zh_003",
+    "query": "请帮我订一份午餐。",
+    "language": "zh",
+    "expected_intent": "unknown",
+    "expected_tool": null,
+    "notes": "项目不支持订餐"
+  },
+  {
+    "id": "unknown_en_001",
+    "query": "banana carpet calendar.",
+    "language": "en",
+    "expected_intent": "unknown",
+    "expected_tool": null,
+    "notes": "无意义英文输入"
+  },
+  {
+    "id": "unknown_en_002",
+    "query": "What is the stock price of Tesla?",
+    "language": "en",
+    "expected_intent": "unknown",
+    "expected_tool": null,
+    "notes": "项目不支持股票价格"
+  },
+  {
+    "id": "unknown_en_003",
+    "query": "Can you book a hotel room for me?",
+    "language": "en",
+    "expected_intent": "unknown",
+    "expected_tool": null,
+    "notes": "项目不支持酒店预订"
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "raw_rows": 3578,
+  "processed_rows": 3578,
+  "removed_empty_review_description": 0,
+  "rating_distribution": {
+    "1": 1732,
+    "2": 156,
+    "3": 160,
+    "4": 250,
+    "5": 1280
+  },
+  "sentiment_label_distribution": {
+    "negative": 1888,
+    "neutral": 160,
+    "positive": 1530
+  },
+  "laguage_code_distribution": {
+    "en": 3578
+  },
+  "country_code_distribution": {
+    "in": 3578
+  },
+  "missing_counts": {
+    "review_id": 0,
+    "review_description": 0,
+    "rating": 0,
+    "review_date": 0,
+    "laguage_code": 0,
+    "country_code": 0
+  },
+  "duplicate_full_rows": 0,
+  "duplicate_review_id": 0,
+  "duplicate_review_text": 838,
+  "quality_checks": {
+    "rating_missing_after_numeric": 0,
+    "invalid_rating_count": 0,
+    "duplicate_full_rows": 0,
+    "duplicate_review_id": 0,
+    "duplicate_review_text": 838
+  }
+}

@@ -1,0 +1,75 @@
+# Python
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local model / HuggingFace caches
+.cache/
+
+# Secrets & credentials
+.env
+*.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Raw & review-level local data (do not commit redistributed review data)
+data/raw/
+data/processed/ola_reviews_labeled.csv
+data/processed/negative_reviews_with_topics.csv
+data/processed/topic_summary.csv
+data/processed/embedding_split_metadata.json
+data/processed/*.npy
+
+# Local vectorstore & generated model artifacts / weights
+vectorstore/
+vectorstore/chroma/
+chroma/
+models/model_metrics.json
+models/*.pkl
+models/*.joblib
+models/distilbert/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.bin
+*.safetensors
+
+# Locally regenerated raw-evidence reports (keep curated public reports tracked)
+reports/retrieval_evaluation_report_zh.md
+reports/retrieval_evaluation_results.csv
+reports/retrieval_evaluation_results.json
+reports/rag_summary_examples.json
+reports/real_api_summary_examples.json
+reports/real_api_summary_validation_report_zh.md
+reports/api_summary_examples.json
+
+# Logs, temp & editor files
+logs/
+*.log
+tmp/
+temp/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

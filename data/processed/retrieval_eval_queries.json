@@ -1,0 +1,146 @@
+[
+  {
+    "query_id": "q01_driver_cancelled_ride",
+    "query": "driver cancelled my ride",
+    "expected_sentiment": "negative",
+    "expected_keywords": ["driver", "cancelled", "ride"],
+    "expected_topic_keywords": ["ride", "driver", "drivers"],
+    "applicable_collections": ["ola_all_reviews", "ola_negative_reviews"]
+  },
+  {
+    "query_id": "q02_rude_driver_behavior",
+    "query": "rude driver behavior",
+    "expected_sentiment": "negative",
+    "expected_keywords": ["driver", "rude", "behavior"],
+    "expected_topic_keywords": ["driver", "ride", "service"],
+    "applicable_collections": ["ola_all_reviews", "ola_negative_reviews"]
+  },
+  {
+    "query_id": "q03_refund_not_received",
+    "query": "refund not received",
+    "expected_sentiment": "negative",
+    "expected_keywords": ["refund", "money", "received"],
+    "expected_topic_keywords": ["refund", "payment", "customer", "service"],
+    "applicable_collections": ["ola_all_reviews", "ola_negative_reviews"]
+  },
+  {
+    "query_id": "q04_extra_fare_charged",
+    "query": "extra fare charged",
+    "expected_sentiment": "negative",
+    "expected_keywords": ["extra", "fare", "charge", "charged"],
+    "expected_topic_keywords": ["fare", "charge", "service"],
+    "applicable_collections": ["ola_all_reviews", "ola_negative_reviews"]
+  },
+  {
+    "query_id": "q05_payment_failed_transaction",
+    "query": "payment failed transaction",
+    "expected_sentiment": "negative",
+    "expected_keywords": ["payment", "failed", "transaction"],
+    "expected_topic_keywords": ["payment", "refund", "service"],
+    "applicable_collections": ["ola_all_reviews", "ola_negative_reviews"]
+  },
+  {
+    "query_id": "q06_app_login_not_working",
+    "query": "app login not working",
+    "expected_sentiment": "negative",
+    "expected_keywords": ["app", "login", "working"],
+    "expected_topic_keywords": ["app", "working", "login"],
+    "applicable_collections": ["ola_all_reviews", "ola_negative_reviews"]
+  },
+  {
+    "query_id": "q07_app_not_opening",
+    "query": "app not opening error",
+    "expected_sentiment": "negative",
+    "expected_keywords": ["app", "opening", "error"],
+    "expected_topic_keywords": ["app", "working", "login", "worst"],
+    "applicable_collections": ["ola_all_reviews", "ola_negative_reviews"]
+  },
+  {
+    "query_id": "q08_booking_cancelled_automatically",
+    "query": "booking cancelled automatically",
+    "expected_sentiment": "negative",
+    "expected_keywords": ["booking", "cancelled", "automatic", "automatically"],
+    "expected_topic_keywords": ["ride", "driver", "booking"],
+    "applicable_collections": ["ola_all_reviews", "ola_negative_reviews"]
+  },
+  {
+    "query_id": "q09_customer_support_problem",
+    "query": "customer support problem",
+    "expected_sentiment": "negative",
+    "expected_keywords": ["customer", "support", "problem"],
+    "expected_topic_keywords": ["service", "customer", "support"],
+    "applicable_collections": ["ola_all_reviews", "ola_negative_reviews"]
+  },
+  {
+    "query_id": "q10_no_response_from_support",
+    "query": "no response from customer support",
+    "expected_sentiment": "negative",
+    "expected_keywords": ["response", "customer", "support"],
+    "expected_topic_keywords": ["service", "customer", "support"],
+    "applicable_collections": ["ola_all_reviews", "ola_negative_reviews"]
+  },
+  {
+    "query_id": "q11_good_ride_experience",
+    "query": "good ride experience",
+    "expected_sentiment": "positive",
+    "expected_keywords": ["good", "ride", "experience"],
+    "expected_topic_keywords": ["good", "ride"],
+    "applicable_collections": ["ola_all_reviews"]
+  },
+  {
+    "query_id": "q12_smooth_booking_experience",
+    "query": "smooth booking easy app",
+    "expected_sentiment": "positive",
+    "expected_keywords": ["smooth", "booking", "easy", "app"],
+    "expected_topic_keywords": ["good", "app"],
+    "applicable_collections": ["ola_all_reviews"]
+  },
+  {
+    "query_id": "q13_polite_driver_positive",
+    "query": "polite driver good service",
+    "expected_sentiment": "positive",
+    "expected_keywords": ["polite", "driver", "good", "service"],
+    "expected_topic_keywords": ["good", "driver", "service"],
+    "applicable_collections": ["ola_all_reviews"]
+  },
+  {
+    "query_id": "q14_worst_app_negative",
+    "query": "worst app experience",
+    "expected_sentiment": "negative",
+    "expected_keywords": ["worst", "app", "experience"],
+    "expected_topic_keywords": ["app", "worst"],
+    "applicable_collections": ["ola_all_reviews", "ola_negative_reviews"]
+  },
+  {
+    "query_id": "q15_driver_topic_negative",
+    "query": "driver ride complaints",
+    "expected_sentiment": "negative",
+    "expected_keywords": ["driver", "ride", "complaint", "complaints"],
+    "expected_topic_keywords": ["ride", "driver", "drivers"],
+    "applicable_collections": ["ola_all_reviews", "ola_negative_reviews"]
+  },
+  {
+    "query_id": "q16_app_topic_negative",
+    "query": "app working login issue",
+    "expected_sentiment": "negative",
+    "expected_keywords": ["app", "working", "login", "issue"],
+    "expected_topic_keywords": ["app", "working", "login"],
+    "applicable_collections": ["ola_all_reviews", "ola_negative_reviews"]
+  },
+  {
+    "query_id": "q17_service_bad_customer",
+    "query": "bad customer service",
+    "expected_sentiment": "negative",
+    "expected_keywords": ["bad", "customer", "service"],
+    "expected_topic_keywords": ["service", "bad", "customer"],
+    "applicable_collections": ["ola_all_reviews", "ola_negative_reviews"]
+  },
+  {
+    "query_id": "q18_cancellation_booking_failure",
+    "query": "cancellation booking failure",
+    "expected_sentiment": "negative",
+    "expected_keywords": ["cancellation", "booking", "failure", "cancelled"],
+    "expected_topic_keywords": ["ride", "driver", "booking"],
+    "applicable_collections": ["ola_all_reviews", "ola_negative_reviews"]
+  }
+]
