@@ -33,3 +33,10 @@ wordcloud==1.9.3
 # Utilities
 tqdm==4.66.5
 pydantic==2.9.2
+
+# V2.2 Stateful Multi-Step Agent Orchestration
+langgraph==1.2.24
+
+# V2.4 API Service Layer (pre-satisfied alongside chromadb)
+fastapi==0.136.3
+uvicorn==0.48.0

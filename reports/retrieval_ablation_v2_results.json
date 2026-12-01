@@ -1,0 +1,2192 @@
+{
+  "phase": "V2.1",
+  "stage_name": "Hybrid Retrieval (BM25 + Dense RRF) + Cross-Encoder Reranker + Query Metadata Filter Ablation",
+  "generated_at": "2026-12-01T14:06:13",
+  "collection_name": "ola_all_reviews",
+  "evaluation_mode": "expanded_structured_weak_supervision",
+  "is_human_gold_benchmark": false,
+  "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "top_k": 5,
+  "candidate_k": 20,
+  "query_count": 36,
+  "strategies_evaluated": [
+    "dense",
+    "hybrid",
+    "hybrid_rerank",
+    "hybrid_rerank_filter"
+  ],
+  "summary_by_strategy": {
+    "dense": {
+      "query_count": 36,
+      "precision_at_3": 0.8611,
+      "precision_at_5": 0.8722,
+      "hit_at_5": 1.0,
+      "mrr": 0.912,
+      "ndcg_at_5": 0.9086,
+      "polarity_consistency_at_5": 0.8722,
+      "top1_polarity_flip_rate": 0.1667,
+      "latency_p50_ms": 17.8,
+      "latency_p95_ms": 21.12,
+      "latency_mean_ms": 431.19,
+      "reranker_applied_queries": 0,
+      "filter_applied_queries": 0,
+      "per_category": {
+        "v1_baseline_negative": {
+          "query_count": 15,
+          "precision_at_3": 0.9333,
+          "precision_at_5": 0.96,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9715,
+          "polarity_consistency_at_5": 0.96,
+          "top1_polarity_flip_rate": 0.0
+        },
+        "v1_baseline_positive": {
+          "query_count": 3,
+          "precision_at_3": 0.5556,
+          "precision_at_5": 0.6,
+          "hit_at_5": 1.0,
+          "mrr": 0.7778,
+          "ndcg_at_5": 0.7302,
+          "polarity_consistency_at_5": 0.6,
+          "top1_polarity_flip_rate": 0.3333
+        },
+        "v2_lexical_technical": {
+          "query_count": 6,
+          "precision_at_3": 0.8889,
+          "precision_at_5": 0.9,
+          "hit_at_5": 1.0,
+          "mrr": 0.9167,
+          "ndcg_at_5": 0.9223,
+          "polarity_consistency_at_5": 0.9,
+          "top1_polarity_flip_rate": 0.1667
+        },
+        "v2_nuanced_negative": {
+          "query_count": 6,
+          "precision_at_3": 1.0,
+          "precision_at_5": 0.9667,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9854,
+          "polarity_consistency_at_5": 0.9667,
+          "top1_polarity_flip_rate": 0.0
+        },
+        "v2_polarity_positive": {
+          "query_count": 6,
+          "precision_at_3": 0.6667,
+          "precision_at_5": 0.6667,
+          "hit_at_5": 1.0,
+          "mrr": 0.6667,
+          "ndcg_at_5": 0.75,
+          "polarity_consistency_at_5": 0.6667,
+          "top1_polarity_flip_rate": 0.6667
+        }
+      }
+    },
+    "hybrid": {
+      "query_count": 36,
+      "precision_at_3": 0.8796,
+      "precision_at_5": 0.8667,
+      "hit_at_5": 1.0,
+      "mrr": 0.9074,
+      "ndcg_at_5": 0.9095,
+      "polarity_consistency_at_5": 0.8667,
+      "top1_polarity_flip_rate": 0.1667,
+      "latency_p50_ms": 20.63,
+      "latency_p95_ms": 28.99,
+      "latency_mean_ms": 26.52,
+      "reranker_applied_queries": 0,
+      "filter_applied_queries": 0,
+      "per_category": {
+        "v1_baseline_negative": {
+          "query_count": 15,
+          "precision_at_3": 0.9556,
+          "precision_at_5": 0.9733,
+          "hit_at_5": 1.0,
+          "mrr": 0.9667,
+          "ndcg_at_5": 0.9774,
+          "polarity_consistency_at_5": 0.9733,
+          "top1_polarity_flip_rate": 0.0667
+        },
+        "v1_baseline_positive": {
+          "query_count": 3,
+          "precision_at_3": 0.6667,
+          "precision_at_5": 0.5333,
+          "hit_at_5": 1.0,
+          "mrr": 0.7778,
+          "ndcg_at_5": 0.7162,
+          "polarity_consistency_at_5": 0.5333,
+          "top1_polarity_flip_rate": 0.3333
+        },
+        "v2_lexical_technical": {
+          "query_count": 6,
+          "precision_at_3": 0.8889,
+          "precision_at_5": 0.9333,
+          "hit_at_5": 1.0,
+          "mrr": 0.9167,
+          "ndcg_at_5": 0.9385,
+          "polarity_consistency_at_5": 0.9333,
+          "top1_polarity_flip_rate": 0.1667
+        },
+        "v2_nuanced_negative": {
+          "query_count": 6,
+          "precision_at_3": 1.0,
+          "precision_at_5": 0.9333,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9708,
+          "polarity_consistency_at_5": 0.9333,
+          "top1_polarity_flip_rate": 0.0
+        },
+        "v2_polarity_positive": {
+          "query_count": 6,
+          "precision_at_3": 0.6667,
+          "precision_at_5": 0.6333,
+          "hit_at_5": 1.0,
+          "mrr": 0.7222,
+          "ndcg_at_5": 0.746,
+          "polarity_consistency_at_5": 0.6333,
+          "top1_polarity_flip_rate": 0.5
+        }
+      }
+    },
+    "hybrid_rerank": {
+      "query_count": 36,
+      "precision_at_3": 0.9259,
+      "precision_at_5": 0.9278,
+      "hit_at_5": 1.0,
+      "mrr": 0.9514,
+      "ndcg_at_5": 0.9503,
+      "polarity_consistency_at_5": 0.9278,
+      "top1_polarity_flip_rate": 0.0833,
+      "latency_p50_ms": 116.82,
+      "latency_p95_ms": 179.92,
+      "latency_mean_ms": 126.83,
+      "reranker_applied_queries": 36,
+      "filter_applied_queries": 0,
+      "per_category": {
+        "v1_baseline_negative": {
+          "query_count": 15,
+          "precision_at_3": 0.9556,
+          "precision_at_5": 0.96,
+          "hit_at_5": 1.0,
+          "mrr": 0.9667,
+          "ndcg_at_5": 0.9716,
+          "polarity_consistency_at_5": 0.96,
+          "top1_polarity_flip_rate": 0.0667
+        },
+        "v1_baseline_positive": {
+          "query_count": 3,
+          "precision_at_3": 0.5556,
+          "precision_at_5": 0.6667,
+          "hit_at_5": 1.0,
+          "mrr": 0.75,
+          "ndcg_at_5": 0.7627,
+          "polarity_consistency_at_5": 0.6667,
+          "top1_polarity_flip_rate": 0.3333
+        },
+        "v2_lexical_technical": {
+          "query_count": 6,
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip_rate": 0.0
+        },
+        "v2_nuanced_negative": {
+          "query_count": 6,
+          "precision_at_3": 1.0,
+          "precision_at_5": 0.9667,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9854,
+          "polarity_consistency_at_5": 0.9667,
+          "top1_polarity_flip_rate": 0.0
+        },
+        "v2_polarity_positive": {
+          "query_count": 6,
+          "precision_at_3": 0.8889,
+          "precision_at_5": 0.8667,
+          "hit_at_5": 1.0,
+          "mrr": 0.9167,
+          "ndcg_at_5": 0.9061,
+          "polarity_consistency_at_5": 0.8667,
+          "top1_polarity_flip_rate": 0.1667
+        }
+      }
+    },
+    "hybrid_rerank_filter": {
+      "query_count": 36,
+      "precision_at_3": 1.0,
+      "precision_at_5": 1.0,
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_5": 1.0,
+      "polarity_consistency_at_5": 1.0,
+      "top1_polarity_flip_rate": 0.0,
+      "latency_p50_ms": 210.13,
+      "latency_p95_ms": 279.73,
+      "latency_mean_ms": 206.17,
+      "reranker_applied_queries": 36,
+      "filter_applied_queries": 36,
+      "per_category": {
+        "v1_baseline_negative": {
+          "query_count": 15,
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip_rate": 0.0
+        },
+        "v1_baseline_positive": {
+          "query_count": 3,
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip_rate": 0.0
+        },
+        "v2_lexical_technical": {
+          "query_count": 6,
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip_rate": 0.0
+        },
+        "v2_nuanced_negative": {
+          "query_count": 6,
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip_rate": 0.0
+        },
+        "v2_polarity_positive": {
+          "query_count": 6,
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip_rate": 0.0
+        }
+      }
+    }
+  },
+  "deltas_vs_dense": {
+    "hybrid": {
+      "precision_at_3": 0.0185,
+      "precision_at_5": -0.0055,
+      "hit_at_5": 0.0,
+      "mrr": -0.0046,
+      "ndcg_at_5": 0.0009,
+      "polarity_consistency_at_5": -0.0055,
+      "top1_polarity_flip_rate": 0.0
+    },
+    "hybrid_rerank": {
+      "precision_at_3": 0.0648,
+      "precision_at_5": 0.0556,
+      "hit_at_5": 0.0,
+      "mrr": 0.0394,
+      "ndcg_at_5": 0.0417,
+      "polarity_consistency_at_5": 0.0556,
+      "top1_polarity_flip_rate": -0.0834
+    },
+    "hybrid_rerank_filter": {
+      "precision_at_3": 0.1389,
+      "precision_at_5": 0.1278,
+      "hit_at_5": 0.0,
+      "mrr": 0.088,
+      "ndcg_at_5": 0.0914,
+      "polarity_consistency_at_5": 0.1278,
+      "top1_polarity_flip_rate": -0.1667
+    }
+  },
+  "per_query_comparison": [
+    {
+      "query_id": "q01_driver_cancelled_ride",
+      "query": "driver cancelled my ride",
+      "category": "v1_baseline_negative",
+      "expected_sentiment": "negative",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 14897.3,
+          "top1_sentiment": "negative"
+        },
+        "hybrid": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 219.32,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 178.8,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 297.02,
+          "top1_sentiment": "negative"
+        }
+      }
+    },
+    {
+      "query_id": "q02_rude_driver_behavior",
+      "query": "rude driver behavior",
+      "category": "v1_baseline_negative",
+      "expected_sentiment": "negative",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 0.6667,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.8573,
+          "polarity_consistency_at_5": 0.8,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 21.14,
+          "top1_sentiment": "negative"
+        },
+        "hybrid": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 20.06,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 161.96,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 247.83,
+          "top1_sentiment": "negative"
+        }
+      }
+    },
+    {
+      "query_id": "q03_refund_not_received",
+      "query": "refund not received",
+      "category": "v1_baseline_negative",
+      "expected_sentiment": "negative",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 21.12,
+          "top1_sentiment": "negative"
+        },
+        "hybrid": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 20.22,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 154.96,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 237.96,
+          "top1_sentiment": "negative"
+        }
+      }
+    },
+    {
+      "query_id": "q04_extra_fare_charged",
+      "query": "extra fare charged",
+      "category": "v1_baseline_negative",
+      "expected_sentiment": "negative",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 16.98,
+          "top1_sentiment": "negative"
+        },
+        "hybrid": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 21.02,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 89.18,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 167.08,
+          "top1_sentiment": "negative"
+        }
+      }
+    },
+    {
+      "query_id": "q05_payment_failed_transaction",
+      "query": "payment failed transaction",
+      "category": "v1_baseline_negative",
+      "expected_sentiment": "negative",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 18.37,
+          "top1_sentiment": "negative"
+        },
+        "hybrid": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 40.08,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 136.62,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 224.23,
+          "top1_sentiment": "negative"
+        }
+      }
+    },
+    {
+      "query_id": "q06_app_login_not_working",
+      "query": "app login not working",
+      "category": "v1_baseline_negative",
+      "expected_sentiment": "negative",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 18.81,
+          "top1_sentiment": "negative"
+        },
+        "hybrid": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 25.29,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 114.57,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 201.98,
+          "top1_sentiment": "negative"
+        }
+      }
+    },
+    {
+      "query_id": "q07_app_not_opening",
+      "query": "app not opening error",
+      "category": "v1_baseline_negative",
+      "expected_sentiment": "negative",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 0.6667,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.8573,
+          "polarity_consistency_at_5": 0.8,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 16.97,
+          "top1_sentiment": "negative"
+        },
+        "hybrid": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 20.8,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 0.6667,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.8869,
+          "polarity_consistency_at_5": 0.8,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 56.02,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 147.18,
+          "top1_sentiment": "negative"
+        }
+      }
+    },
+    {
+      "query_id": "q08_booking_cancelled_automatically",
+      "query": "booking cancelled automatically",
+      "category": "v1_baseline_negative",
+      "expected_sentiment": "negative",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 17.64,
+          "top1_sentiment": "negative"
+        },
+        "hybrid": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 17.36,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9125,
+          "polarity_consistency_at_5": 0.8,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 102.27,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 252.29,
+          "top1_sentiment": "negative"
+        }
+      }
+    },
+    {
+      "query_id": "q09_customer_support_problem",
+      "query": "customer support problem",
+      "category": "v1_baseline_negative",
+      "expected_sentiment": "negative",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 17.74,
+          "top1_sentiment": "negative"
+        },
+        "hybrid": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 17.81,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 76.0,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 167.17,
+          "top1_sentiment": "negative"
+        }
+      }
+    },
+    {
+      "query_id": "q10_no_response_from_support",
+      "query": "no response from customer support",
+      "category": "v1_baseline_negative",
+      "expected_sentiment": "negative",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 18.13,
+          "top1_sentiment": "negative"
+        },
+        "hybrid": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 19.59,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 89.81,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 173.5,
+          "top1_sentiment": "negative"
+        }
+      }
+    },
+    {
+      "query_id": "q11_good_ride_experience",
+      "query": "good ride experience",
+      "category": "v1_baseline_positive",
+      "expected_sentiment": "positive",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 0.3333,
+          "precision_at_5": 0.6,
+          "hit_at_5": 1.0,
+          "mrr": 0.3333,
+          "ndcg_at_5": 0.6312,
+          "polarity_consistency_at_5": 0.6,
+          "top1_polarity_flip": 1.0,
+          "latency_ms": 20.09,
+          "top1_sentiment": "negative"
+        },
+        "hybrid": {
+          "precision_at_3": 0.3333,
+          "precision_at_5": 0.4,
+          "hit_at_5": 1.0,
+          "mrr": 0.3333,
+          "ndcg_at_5": 0.5438,
+          "polarity_consistency_at_5": 0.4,
+          "top1_polarity_flip": 1.0,
+          "latency_ms": 21.88,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 0.0,
+          "precision_at_5": 0.4,
+          "hit_at_5": 1.0,
+          "mrr": 0.25,
+          "ndcg_at_5": 0.5182,
+          "polarity_consistency_at_5": 0.4,
+          "top1_polarity_flip": 1.0,
+          "latency_ms": 75.29,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 113.47,
+          "top1_sentiment": "positive"
+        }
+      }
+    },
+    {
+      "query_id": "q12_smooth_booking_experience",
+      "query": "smooth booking easy app",
+      "category": "v1_baseline_positive",
+      "expected_sentiment": "positive",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 0.6667,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.8869,
+          "polarity_consistency_at_5": 0.8,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 20.09,
+          "top1_sentiment": "positive"
+        },
+        "hybrid": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9026,
+          "polarity_consistency_at_5": 0.8,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 20.3,
+          "top1_sentiment": "positive"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 166.46,
+          "top1_sentiment": "positive"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 156.59,
+          "top1_sentiment": "positive"
+        }
+      }
+    },
+    {
+      "query_id": "q13_polite_driver_positive",
+      "query": "polite driver good service",
+      "category": "v1_baseline_positive",
+      "expected_sentiment": "positive",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 0.6667,
+          "precision_at_5": 0.4,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.6725,
+          "polarity_consistency_at_5": 0.4,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 18.05,
+          "top1_sentiment": "positive"
+        },
+        "hybrid": {
+          "precision_at_3": 0.6667,
+          "precision_at_5": 0.4,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.7021,
+          "polarity_consistency_at_5": 0.4,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 21.92,
+          "top1_sentiment": "positive"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 0.6667,
+          "precision_at_5": 0.6,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.7699,
+          "polarity_consistency_at_5": 0.6,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 115.65,
+          "top1_sentiment": "positive"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 185.96,
+          "top1_sentiment": "positive"
+        }
+      }
+    },
+    {
+      "query_id": "q14_worst_app_negative",
+      "query": "worst app experience",
+      "category": "v1_baseline_negative",
+      "expected_sentiment": "negative",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 17.87,
+          "top1_sentiment": "negative"
+        },
+        "hybrid": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 24.08,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 48.22,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 133.77,
+          "top1_sentiment": "negative"
+        }
+      }
+    },
+    {
+      "query_id": "q15_driver_topic_negative",
+      "query": "driver ride complaints",
+      "category": "v1_baseline_negative",
+      "expected_sentiment": "negative",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 17.85,
+          "top1_sentiment": "negative"
+        },
+        "hybrid": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 21.38,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 114.71,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 218.28,
+          "top1_sentiment": "negative"
+        }
+      }
+    },
+    {
+      "query_id": "q16_app_topic_negative",
+      "query": "app working login issue",
+      "category": "v1_baseline_negative",
+      "expected_sentiment": "negative",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 17.65,
+          "top1_sentiment": "negative"
+        },
+        "hybrid": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 18.91,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 117.99,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 199.55,
+          "top1_sentiment": "negative"
+        }
+      }
+    },
+    {
+      "query_id": "q17_service_bad_customer",
+      "query": "bad customer service",
+      "category": "v1_baseline_negative",
+      "expected_sentiment": "negative",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 16.41,
+          "top1_sentiment": "negative"
+        },
+        "hybrid": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 18.74,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 55.96,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 137.55,
+          "top1_sentiment": "negative"
+        }
+      }
+    },
+    {
+      "query_id": "q18_cancellation_booking_failure",
+      "query": "cancellation booking failure",
+      "category": "v1_baseline_negative",
+      "expected_sentiment": "negative",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 0.6667,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.8573,
+          "polarity_consistency_at_5": 0.8,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 18.78,
+          "top1_sentiment": "negative"
+        },
+        "hybrid": {
+          "precision_at_3": 0.3333,
+          "precision_at_5": 0.6,
+          "hit_at_5": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_5": 0.6608,
+          "polarity_consistency_at_5": 0.6,
+          "top1_polarity_flip": 1.0,
+          "latency_ms": 18.18,
+          "top1_sentiment": "positive"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 0.6667,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_5": 0.7739,
+          "polarity_consistency_at_5": 0.8,
+          "top1_polarity_flip": 1.0,
+          "latency_ms": 77.72,
+          "top1_sentiment": "positive"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 162.19,
+          "top1_sentiment": "negative"
+        }
+      }
+    },
+    {
+      "query_id": "q19_wallet_postpaid_recharge_failed",
+      "query": "wallet postpaid recharge payment failed",
+      "category": "v2_lexical_technical",
+      "expected_sentiment": "negative",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 19.52,
+          "top1_sentiment": "negative"
+        },
+        "hybrid": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 18.04,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 143.25,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 248.43,
+          "top1_sentiment": "negative"
+        }
+      }
+    },
+    {
+      "query_id": "q20_otp_verification_signin_error",
+      "query": "otp verification sign in call error",
+      "category": "v2_lexical_technical",
+      "expected_sentiment": "negative",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 18.54,
+          "top1_sentiment": "negative"
+        },
+        "hybrid": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 18.52,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 173.35,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 248.17,
+          "top1_sentiment": "negative"
+        }
+      }
+    },
+    {
+      "query_id": "q21_gps_location_tracking_issue",
+      "query": "gps location pickup tracking issue",
+      "category": "v2_lexical_technical",
+      "expected_sentiment": "negative",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 17.11,
+          "top1_sentiment": "negative"
+        },
+        "hybrid": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 19.33,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 145.24,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 236.44,
+          "top1_sentiment": "negative"
+        }
+      }
+    },
+    {
+      "query_id": "q22_invoice_mail_receipt_missing",
+      "query": "invoice mail bill receipt missing",
+      "category": "v2_lexical_technical",
+      "expected_sentiment": "negative",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 0.6667,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.8573,
+          "polarity_consistency_at_5": 0.8,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 19.7,
+          "top1_sentiment": "negative"
+        },
+        "hybrid": {
+          "precision_at_3": 0.6667,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.8573,
+          "polarity_consistency_at_5": 0.8,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 17.99,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 288.09,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 382.72,
+          "top1_sentiment": "negative"
+        }
+      }
+    },
+    {
+      "query_id": "q23_auto_driver_extra_cash",
+      "query": "auto driver demanding extra cash money",
+      "category": "v2_lexical_technical",
+      "expected_sentiment": "negative",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 18.24,
+          "top1_sentiment": "negative"
+        },
+        "hybrid": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 23.28,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 183.1,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 273.97,
+          "top1_sentiment": "negative"
+        }
+      }
+    },
+    {
+      "query_id": "q24_cancellation_fee_old_ride",
+      "query": "cancellation fee charged unfairly for cancelled ride",
+      "category": "v2_lexical_technical",
+      "expected_sentiment": "negative",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 0.6667,
+          "precision_at_5": 0.6,
+          "hit_at_5": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_5": 0.6765,
+          "polarity_consistency_at_5": 0.6,
+          "top1_polarity_flip": 1.0,
+          "latency_ms": 17.26,
+          "top1_sentiment": "positive"
+        },
+        "hybrid": {
+          "precision_at_3": 0.6667,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_5": 0.7739,
+          "polarity_consistency_at_5": 0.8,
+          "top1_polarity_flip": 1.0,
+          "latency_ms": 21.75,
+          "top1_sentiment": "positive"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 154.86,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 244.08,
+          "top1_sentiment": "negative"
+        }
+      }
+    },
+    {
+      "query_id": "q25_good_smooth_ride_experience",
+      "query": "good smooth ride experience",
+      "category": "v2_polarity_positive",
+      "expected_sentiment": "positive",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 0.3333,
+          "precision_at_5": 0.6,
+          "hit_at_5": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_5": 0.6608,
+          "polarity_consistency_at_5": 0.6,
+          "top1_polarity_flip": 1.0,
+          "latency_ms": 15.11,
+          "top1_sentiment": "negative"
+        },
+        "hybrid": {
+          "precision_at_3": 0.3333,
+          "precision_at_5": 0.4,
+          "hit_at_5": 1.0,
+          "mrr": 0.3333,
+          "ndcg_at_5": 0.5339,
+          "polarity_consistency_at_5": 0.4,
+          "top1_polarity_flip": 1.0,
+          "latency_ms": 20.47,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9026,
+          "polarity_consistency_at_5": 0.8,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 62.53,
+          "top1_sentiment": "positive"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 113.51,
+          "top1_sentiment": "positive"
+        }
+      }
+    },
+    {
+      "query_id": "q26_reliable_affordable_cab",
+      "query": "reliable affordable cab service",
+      "category": "v2_polarity_positive",
+      "expected_sentiment": "positive",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 0.6667,
+          "precision_at_5": 0.6,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.7896,
+          "polarity_consistency_at_5": 0.6,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 18.85,
+          "top1_sentiment": "positive"
+        },
+        "hybrid": {
+          "precision_at_3": 0.3333,
+          "precision_at_5": 0.4,
+          "hit_at_5": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_5": 0.5635,
+          "polarity_consistency_at_5": 0.4,
+          "top1_polarity_flip": 1.0,
+          "latency_ms": 19.2,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 89.86,
+          "top1_sentiment": "positive"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 142.05,
+          "top1_sentiment": "positive"
+        }
+      }
+    },
+    {
+      "query_id": "q27_helpful_polite_driver",
+      "query": "helpful polite driver nice trip",
+      "category": "v2_polarity_positive",
+      "expected_sentiment": "positive",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 0.6667,
+          "precision_at_5": 0.6,
+          "hit_at_5": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_5": 0.6864,
+          "polarity_consistency_at_5": 0.6,
+          "top1_polarity_flip": 1.0,
+          "latency_ms": 17.27,
+          "top1_sentiment": "negative"
+        },
+        "hybrid": {
+          "precision_at_3": 0.6667,
+          "precision_at_5": 0.6,
+          "hit_at_5": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_5": 0.6864,
+          "polarity_consistency_at_5": 0.6,
+          "top1_polarity_flip": 1.0,
+          "latency_ms": 20.83,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 0.6667,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_5": 0.7739,
+          "polarity_consistency_at_5": 0.8,
+          "top1_polarity_flip": 1.0,
+          "latency_ms": 99.53,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 182.7,
+          "top1_sentiment": "positive"
+        }
+      }
+    },
+    {
+      "query_id": "q28_easy_quick_booking_app",
+      "query": "easy quick booking good app",
+      "category": "v2_polarity_positive",
+      "expected_sentiment": "positive",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9026,
+          "polarity_consistency_at_5": 0.8,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 16.32,
+          "top1_sentiment": "positive"
+        },
+        "hybrid": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9026,
+          "polarity_consistency_at_5": 0.8,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 21.92,
+          "top1_sentiment": "positive"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 165.06,
+          "top1_sentiment": "positive"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 148.05,
+          "top1_sentiment": "positive"
+        }
+      }
+    },
+    {
+      "query_id": "q29_clean_safe_comfortable_ride",
+      "query": "clean cab safe comfortable ride",
+      "category": "v2_polarity_positive",
+      "expected_sentiment": "positive",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 0.6667,
+          "precision_at_5": 0.6,
+          "hit_at_5": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_5": 0.6864,
+          "polarity_consistency_at_5": 0.6,
+          "top1_polarity_flip": 1.0,
+          "latency_ms": 16.0,
+          "top1_sentiment": "neutral"
+        },
+        "hybrid": {
+          "precision_at_3": 0.6667,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.8869,
+          "polarity_consistency_at_5": 0.8,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 20.26,
+          "top1_sentiment": "positive"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 0.6667,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.8573,
+          "polarity_consistency_at_5": 0.8,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 113.17,
+          "top1_sentiment": "positive"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 142.38,
+          "top1_sentiment": "positive"
+        }
+      }
+    },
+    {
+      "query_id": "q30_best_ride_sharing_experience",
+      "query": "best ride sharing experience love ola",
+      "category": "v2_polarity_positive",
+      "expected_sentiment": "positive",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 0.6667,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_5": 0.7739,
+          "polarity_consistency_at_5": 0.8,
+          "top1_polarity_flip": 1.0,
+          "latency_ms": 16.44,
+          "top1_sentiment": "negative"
+        },
+        "hybrid": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9026,
+          "polarity_consistency_at_5": 0.8,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 21.24,
+          "top1_sentiment": "positive"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9026,
+          "polarity_consistency_at_5": 0.8,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 100.4,
+          "top1_sentiment": "positive"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 220.79,
+          "top1_sentiment": "positive"
+        }
+      }
+    },
+    {
+      "query_id": "q31_driver_refused_destination",
+      "query": "driver asked destination and refused to come",
+      "category": "v2_nuanced_negative",
+      "expected_sentiment": "negative",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9125,
+          "polarity_consistency_at_5": 0.8,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 17.51,
+          "top1_sentiment": "negative"
+        },
+        "hybrid": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9125,
+          "polarity_consistency_at_5": 0.8,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 18.24,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9125,
+          "polarity_consistency_at_5": 0.8,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 159.24,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 224.86,
+          "top1_sentiment": "negative"
+        }
+      }
+    },
+    {
+      "query_id": "q32_charged_double_fare_twice",
+      "query": "charged double fare paid twice for single ride",
+      "category": "v2_nuanced_negative",
+      "expected_sentiment": "negative",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 16.08,
+          "top1_sentiment": "negative"
+        },
+        "hybrid": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 21.1,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 178.86,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 263.66,
+          "top1_sentiment": "negative"
+        }
+      }
+    },
+    {
+      "query_id": "q33_account_number_blocked",
+      "query": "account number blocked cannot contact support",
+      "category": "v2_nuanced_negative",
+      "expected_sentiment": "negative",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 17.28,
+          "top1_sentiment": "negative"
+        },
+        "hybrid": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 19.43,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 98.62,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 184.65,
+          "top1_sentiment": "negative"
+        }
+      }
+    },
+    {
+      "query_id": "q34_app_freezes_hangs_phone",
+      "query": "app freezes hangs phone stuck after booking",
+      "category": "v2_nuanced_negative",
+      "expected_sentiment": "negative",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 18.14,
+          "top1_sentiment": "negative"
+        },
+        "hybrid": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 0.8,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 0.9125,
+          "polarity_consistency_at_5": 0.8,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 21.77,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 170.05,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 259.5,
+          "top1_sentiment": "negative"
+        }
+      }
+    },
+    {
+      "query_id": "q35_unsafe_drunk_driver",
+      "query": "drunk driver unsafe ride safety complaint",
+      "category": "v2_nuanced_negative",
+      "expected_sentiment": "negative",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 16.59,
+          "top1_sentiment": "negative"
+        },
+        "hybrid": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 22.1,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 137.12,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 223.03,
+          "top1_sentiment": "negative"
+        }
+      }
+    },
+    {
+      "query_id": "q36_scheduled_pickup_cancelled_late",
+      "query": "scheduled pickup ride cancelled late waiting",
+      "category": "v2_nuanced_negative",
+      "expected_sentiment": "negative",
+      "strategies": {
+        "dense": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 16.07,
+          "top1_sentiment": "negative"
+        },
+        "hybrid": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 22.49,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 171.47,
+          "top1_sentiment": "negative"
+        },
+        "hybrid_rerank_filter": {
+          "precision_at_3": 1.0,
+          "precision_at_5": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "polarity_consistency_at_5": 1.0,
+          "top1_polarity_flip": 0.0,
+          "latency_ms": 259.6,
+          "top1_sentiment": "negative"
+        }
+      }
+    }
+  ],
+  "pooled_annotation_count": 338
+}

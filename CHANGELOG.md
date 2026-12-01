@@ -2,6 +2,19 @@
 
 All notable engineering milestones for the **Ola Customer Experience AI Analysis Platform** are summarized below.
 
+## [v2.0.0] — Agentic RAG, Hybrid Reranking, E2E Observability & FastAPI SSE Service
+- **Hybrid Retrieval + Cross-Encoder Reranker + Metadata Filter** (`src/hybrid_retriever.py`, `src/reranker.py`, `src/evaluate_retrieval_v2.py`, `tools/evaluate_gold_qrels.py`):
+  - Added deterministic Okapi BM25 index + weighted Reciprocal Rank Fusion (RRF) + local-cache-first `cross-encoder/ms-marco-MiniLM-L-6-v2` reranking + conservative sentiment metadata filter.
+  - Completed 36-query 4-strategy ablation on `ola_all_reviews`: improved `Precision@3` from `0.8611` to `1.0000`, `NDCG@5` from `0.9086` to `1.0000`, and eliminated `Top-1 Polarity Flip Rate` (`16.67% -> 0.00%`); verified ranking gain trend on an initial 3-query / 19-pair human Gold Qrels subset (`NDCG@5: 0.3946 -> 0.6284`, `MRR: 0.3333 -> 0.6667`, TREC `unjudged=0`).
+- **LangGraph Stateful Multi-Step Agent** (`src/langgraph_analyst.py`, `tools/run_langgraph_analyst_demo.py`):
+  - Added explicit 6-node `langgraph==1.2.24` `StateGraph` (`plan_and_select_tools -> execute_tools -> synthesize_answer -> grounding_guard -> revise_answer [conditional loop, max_retries=2] -> finalize_response`), `MemorySaver` multi-turn session checkpointing, native OpenAI-compatible Function Calling, Pydantic v2 structured output, and safe `deterministic_mock` default while preserving the single-turn orchestrator untouched.
+- **30-Scenario E2E Evaluation & JSONL Trace Observability** (`src/observability.py`, `src/evaluate_agent_e2e.py`, `tools/evaluate_agent_e2e.py`):
+  - Built thread-safe JSONL `TraceLogger` + token cost estimation + latency/guard aggregation (`P50 = 263.44 ms`, `P95 = 517.13 ms`) and a 30-scenario 6-category bilingual E2E benchmark (`overall_pass_rate = 1.0000`, `self_correction_recovery_rate = 1.0000`, `refusal_accuracy = 1.0000`, opt-in RAGAS-style LLM-as-a-Judge).
+- **Decoupled FastAPI + SSE Backend, Docker Stack & AI Engineering Workbench** (`api/main.py`, `app/streamlit_v2_workbench.py`, `Dockerfile`, `docker-compose.yml`, `.dockerignore`, `run_v2_stack.bat`):
+  - Added FastAPI (`0.136.3`) + Uvicorn (`0.48.0`) backend exposing `/health`, `/api/v1/retrieve`, `/api/v1/chat`, real LangGraph SSE `/api/v1/chat/stream`, `/api/v1/analytics/overview`, `/api/v1/eval/summary`, and `/api/v1/traces/summary`.
+  - Built the 4-tab **AI Engineering Workbench** (`app/streamlit_v2_workbench.py`) with 5 verified `1440×900` live-browser screenshots (`assets/screenshots/ai_engineering_workbench/`) while keeping the frozen Classic Analytics Dashboard (`app/streamlit_app.py`) unchanged.
+  - Expanded clean-clone unit test suite to **23 self-contained modules (219 passed tests, 0 failures)**.
+
 ## [v1.0.0-public] — Public Release Candidate
 - Packaged clean, whitelisted public repository with strict data/secret boundaries (no raw review CSVs, model weights, vectorstore binaries, or `.env` secrets).
 - Added sanitized aggregate metrics (`models/public_model_metrics.json`), curated public evaluation reports, 14 modeling/clustering figures, and 18 verified Dashboard screenshots.

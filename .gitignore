@@ -37,6 +37,7 @@ data/processed/ola_reviews_labeled.csv
 data/processed/negative_reviews_with_topics.csv
 data/processed/topic_summary.csv
 data/processed/embedding_split_metadata.json
+data/processed/retrieval_gold_qrels_v2.json
 data/processed/*.npy
 
 # Local vectorstore & generated model artifacts / weights
@@ -58,6 +59,8 @@ models/distilbert/
 reports/retrieval_evaluation_report_zh.md
 reports/retrieval_evaluation_results.csv
 reports/retrieval_evaluation_results.json
+reports/retrieval_gold_annotation_pool_v2.csv
+reports/retrieval_gold_eval_v2_results.json
 reports/rag_summary_examples.json
 reports/real_api_summary_examples.json
 reports/real_api_summary_validation_report_zh.md
@@ -66,6 +69,7 @@ reports/api_summary_examples.json
 # Logs, temp & editor files
 logs/
 *.log
+*.jsonl
 tmp/
 temp/
 .ipynb_checkpoints/

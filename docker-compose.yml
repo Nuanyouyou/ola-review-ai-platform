@@ -1,0 +1,49 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ola-ai-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - DEFAULT_LLM_PROVIDER=mock
+    volumes:
+      - ./vectorstore:/app/vectorstore
+      - ./data/processed:/app/data/processed
+      - ./models:/app/models
+      - ./reports:/app/reports
+      - ./logs:/app/logs
+      - ./.cache:/app/.cache
+    command: ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  workbench:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ola-ai-workbench-v2
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "8602:8602"
+    environment:
+      - OLA_API_BASE_URL=http://api:8000
+    volumes:
+      - ./vectorstore:/app/vectorstore
+      - ./data/processed:/app/data/processed
+      - ./models:/app/models
+      - ./reports:/app/reports
+      - ./logs:/app/logs
+      - ./.cache:/app/.cache
+    command: ["streamlit", "run", "app/streamlit_v2_workbench.py", "--server.address=0.0.0.0", "--server.port=8602"]
+    restart: unless-stopped
